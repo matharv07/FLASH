@@ -1,0 +1,33 @@
+NOTICE — F.L.A.S.H. (Fast Locomotion, Agility, and Stability for Hybrid-Quadrupeds)
+IIT Kanpur · Team 7882 · Inter IIT Tech Meet 15.0 (xTerra Robotics Mid-Prep PS — 1st Place / Gold)
+
+Except where noted below, this repository is licensed under the Apache License,
+Version 2.0 (see LICENSE).
+
+-------------------------------------------------------------------------------
+1. DHAV-Hy Robot Description Carve-Out
+-------------------------------------------------------------------------------
+Path: xterra_loco/mjlab/assets/dhav1w/
+License: DHAV-Hy Robot Description License (see xterra_loco/mjlab/assets/dhav1w/LICENSE)
+
+The DHAV-Hy robot description (MJCF, STL meshes, URDF, and accompanying
+constants) is derived from xTerra Robotics' CAD for commercial hardware. It is
+made available for Inter IIT Tech Meet 15.0 and non-commercial research and
+education only. Commercial use, manufacturing, and standalone redistribution
+require prior written permission from xTerra Robotics.
+
+-------------------------------------------------------------------------------
+2. Third-Party Software & Assets (Installed Separately via pip / git)
+-------------------------------------------------------------------------------
+- mjlab              Apache-2.0
+- MuJoCo             Apache-2.0 (Copyright DeepMind Technologies Limited)
+- MuJoCo Warp        Apache-2.0
+- NVIDIA Warp        Apache-2.0 (Copyright NVIDIA CORPORATION)
+- rsl_rl             BSD-3-Clause (leggedrobotics/rsl_rl)
+- PyTorch            BSD-3-Clause
+- ONNX / ONNX RT     Apache-2.0 / MIT
+- Isaac Lab          BSD-3-Clause
+- Isaac Sim / PhysX  Apache-2.0 / BSD-3-Clause
+- IPOPT              EPL-2.0
+- RoboGauge          MIT
+- Unitree Go2-W      BSD-3-Clause (simulation description)

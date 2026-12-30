@@ -1,0 +1,16 @@
+# Core runtime & training dependencies for F.L.A.S.H.
+torch>=2.5,<2.16
+numpy>=1.24
+scipy>=1.11
+pyyaml>=6.0
+pillow>=10.0
+matplotlib>=3.7
+mujoco>=3.2
+mjlab==1.5.3
+rsl-rl-lib
+tensorboard>=2.18
+
+# Optional evaluation / video export helpers
+pandas>=2.0
+imageio>=2.31
+imageio-ffmpeg>=0.4.9

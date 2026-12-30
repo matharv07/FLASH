@@ -1,0 +1,999 @@
+# =============================================================================
+# F.L.A.S.H. (FLASH) — Declarative One-Shot Training Manifest
+# =============================================================================
+# Reconstructs the complete FLASH training lineage from random initialization
+# to the deployed 50 Hz TorchScript policy (vx in [-2.0, 5.8] m/s):
+#   - Shared Upstream Curriculum (Stages 1–6)
+#   - Critic Expansion (Stage 7: 1138 -> 1211 privileged thermal/contact critic)
+#   - Speed & Safety Fine-Tuning (Stages 8a–8c + Fast Sprint Teacher)
+#   - Final Polish & Wheel-Cap Robustness (Stages 9a–9e)
+#   - Optional Dec-1 Stance Teacher Branch (E1–E5 -> stance_teacher.pt)
+#   - TorchScript Export with ACS, Reverse Braking Guard & Command Shaper
+#
+# Built cleanly from docs/FLASH_technical_report.pdf (Appendix B.3 Tables 17–18)
+# and the unified xterra_loco package. No legacy shell launchers are invoked.
+# =============================================================================
+
+name: flash
+description: "F.L.A.S.H. (FLASH) — Blind 50 Hz Hybrid Locomotion Policy"
+
+defaults:
+  num_envs: 4096
+  sim_dt: 0.005
+  decimation: 4
+  save_interval: 100
+  common_env:
+    V10: "1"
+    XT_ACTOR_HISTORY: "20"
+    XT_MOTOR_CURVE: "hardware"
+    XT_EVAL_CONTACTS: "1"
+    XT_HW_DEADBAND_FIX: "1"
+    XT_HW_LEG_CLIP: "soft"
+    XT_HW_CLIP_MARGIN: "0.25"
+    XT_ACTION_SOFT_CLIP: "0.05"
+    XT_HW_HARD_SHARE: "0.2"
+    XT_HW_MOTOR_DR: "off"
+    XT_HW_GRIP: "4.5"
+    XT_HW_POSLIM_W: "-10.0"
+    XT_HW_STANCE_W: "-0.1"
+    XT_HW_SOFTLIM_W: "-1.0"
+    XT_HW_THERMAL_W: "-0.5"
+    XT_HW_OVERNL_W: "-0.01"
+    XT_DEPLOY_VX_MAX: "6.0"
+
+# -----------------------------------------------------------------------------
+# Optional Upstream Dec-1 Stance Teacher Branch (runs on GPU 1 in parallel
+# when --gpus 0,1 is passed, or sequentially on GPU 0, or skipped when
+# --teacher-ckpt <path> is supplied). Produces: @TEACHER:stance_teacher@
+# -----------------------------------------------------------------------------
+teacher_branch:
+  - id: e1_wheeled_rolling
+    kind: train
+    task: xTerra-Mjlab-Velocity-PlanAVCv3-Dhav1w
+    seed: 42
+    max_iterations: 1400
+    pick_iter: 1200
+    env:
+      XT_V9: "1"
+      XT_ENCODER_TYPE: "fd_mlp"
+      XT_HW_WIDTH: "0.3"
+      XT_HW_SELFCOL: "soft"
+      XT_HW_SELFPROX_W: "-0.3"
+      XT_HW_LATENCY: "1,2"
+      XT_INFEASIBLE_W: "-0.01"
+      XT_HW_WHEEL_CLIP: "45"
+
+  - id: e1_velocity_tracking
+    kind: train
+    task: xTerra-Mjlab-Velocity-PlanAVCS3-Dhav1w
+    seed: 42
+    warm_start: e1_wheeled_rolling
+    max_iterations: 2000
+    pick_iter: 1600
+    env:
+      XT_V9: "1"
+      XT_ENCODER_TYPE: "fd_mlp"
+      XT_HW_WIDTH: "0.3"
+      XT_HW_SELFCOL: "soft"
+      XT_HW_SELFPROX_W: "-0.3"
+      XT_HW_LATENCY: "1,2"
+      XT_INFEASIBLE_W: "-0.01"
+      XT_HW_WHEEL_CLIP: "45"
+
+  - id: e1_stride_imitation
+    kind: train
+    task: xTerra-Mjlab-Velocity-PlanAVCStride-Dhav1w
+    seed: 42
+    warm_start: e1_velocity_tracking
+    max_iterations: 1500
+    pick_iter: 1499
+    env:
+      XT_V9: "1"
+      XT_ENCODER_TYPE: "fd_mlp"
+      XT_HW_WIDTH: "0.3"
+      XT_HW_SELFCOL: "soft"
+      XT_HW_SELFPROX_W: "-0.5"
+      XT_HW_LATENCY: "1,2"
+      XT_INFEASIBLE_W: "-0.01"
+      XT_HW_THIGH_DRIVE: "0.5"
+      XT_HW_THIGH_VFROM: "3.5"
+      XT_HW_WHEEL_CLIP: "45"
+
+  - id: e1_high_speed_stride
+    kind: train
+    task: xTerra-Mjlab-Velocity-PlanAVCP2S-Dhav1w
+    seed: 42
+    warm_start: e1_stride_imitation
+    max_iterations: 1500
+    pick_iter: 1499
+    env:
+      XT_V9: "1"
+      XT_ENCODER_TYPE: "fd_mlp"
+      XT_HW_WIDTH: "0.3"
+      XT_HW_SELFCOL: "term"
+      XT_HW_SELFCOL_TERM_ITER: "100"
+      XT_HW_SELFPROX_W: "-1.0"
+      XT_HW_LATENCY: "1,2"
+      XT_INFEASIBLE_W: "-0.01"
+      XT_HW_THIGH_DRIVE: "0.5"
+      XT_HW_THIGH_VFROM: "3.5"
+      XT_HW_WHEEL_CLIP: "45"
+
+  - id: e1_robustness
+    kind: train
+    task: xTerra-Mjlab-Velocity-PlanAVCP2B-Dhav1w
+    seed: 42
+    warm_start: e1_high_speed_stride
+    max_iterations: 2000
+    pick_iter: 1999
+    env:
+      XT_V9: "1"
+      XT_ENCODER_TYPE: "fd_mlp"
+      XT_HW_WIDTH: "0.6"
+      XT_HW_SELFCOL: "term"
+      XT_HW_SELFCOL_TERM_ITER: "0"
+      XT_HW_SELFPROX_W: "-1.0"
+      XT_HW_LATENCY: "1,4"
+      XT_INFEASIBLE_W: "-0.02"
+      XT_HW_CONTROL: "0.5"
+      XT_HW_THIGH_DRIVE: "0.75"
+      XT_HW_THIGH_VFROM: "4.0"
+      XT_HW_WHEEL_CLIP: "45"
+
+  - id: e2_control_refinement
+    kind: train
+    task: xTerra-Mjlab-Velocity-PlanAVCP2C-Dhav1w
+    seed: 42
+    warm_start: e1_robustness
+    max_iterations: 1000
+    pick_iter: 999
+    env:
+      XT_V9: "1"
+      XT_ENCODER_TYPE: "fd_mlp"
+      XT_HW_WIDTH: "0.6"
+      XT_HW_SELFCOL: "term"
+      XT_HW_SELFCOL_TERM_ITER: "0"
+      XT_HW_SELFPROX_W: "-1.0"
+      XT_HW_LATENCY: "1,4"
+      XT_INFEASIBLE_W: "-0.02"
+      XT_HW_CONTROL: "1.0"
+      XT_ECOT_W: "-0.05"
+      XT_HW_GRASS: "0.3"
+      XT_HW_POS_REWARD: "1"
+      XT_HW_THIGH_DRIVE: "1.0"
+      XT_HW_THIGH_VFROM: "4.6"
+      XT_HW_WHEEL_CLIP: "45"
+
+  - id: e3_flip_guard_export
+    kind: export_teacher
+    warm_start: e2_control_refinement
+    output_name: symguard_teacher.pt
+    env:
+      XT_ACTION_SOFT_CLIP: "0.05"
+
+  - id: e4_expert_distillation
+    kind: v9distill
+    seed: 1
+    num_envs: 4096
+    max_iterations: 1801
+    pick_iter: 1800
+    warm_start: e3_flip_guard_export
+    env:
+      V9D_FILTER_HZ: "10"
+      V9D_SOFT_CLIP: "0.05"
+      V9D_LR: "2e-4"
+      V9D_BC_ITERS: "300"
+      V9D_ACS_DELTA: "2.0"
+
+  - id: e5_residual_tuning
+    kind: v9distill
+    seed: 1
+    num_envs: 3072
+    max_iterations: 1401
+    pick_iter: 1400
+    warm_start: e4_expert_distillation
+    export_teacher: stance_teacher
+    env:
+      V9D_TUNE: "1"
+      V9D_RESID: "action"
+      V9D_RESID_SCALE: "0.3"
+      V9D_LR: "3e-4"
+      V9D_FILTER_HZ: "10"
+      V9D_SOFT_CLIP: "0.05"
+
+# -----------------------------------------------------------------------------
+# Main F.L.A.S.H. Pipeline (Stages 1–9e + Fast Sprint Teacher + Export)
+# -----------------------------------------------------------------------------
+main_pipeline:
+  # ---- Shared Base Curriculum (Stages 1–6, seed 2) ----
+  - id: stage_01_wheeled_rolling
+    kind: train
+    task: xTerra-Mjlab-Velocity-PlanAVCv3-Dhav1w
+    seed: 2
+    max_iterations: 1400
+    pick_iter: 1200
+    env:
+      XT_V11_STRAFE: "1"
+      XT_CMD_WINDOW: "1.0"
+      XT_CMD_WINDOW_FREE: "2.0"
+      XT_HW_WIDTH: "0.3"
+      XT_HW_SELFCOL: "soft"
+      XT_HW_SELFPROX_W: "-0.3"
+      XT_HW_LATENCY: "1,2"
+      XT_INFEASIBLE_W: "-0.01"
+      XT_HW_WHEEL_CLIP: "45"
+
+  - id: stage_02_velocity_tracking
+    kind: train
+    task: xTerra-Mjlab-Velocity-PlanAVCS3-Dhav1w
+    seed: 2
+    warm_start: stage_01_wheeled_rolling
+    max_iterations: 2000
+    pick_iter: 1600
+    env:
+      XT_V11_STRAFE: "1"
+      XT_CMD_WINDOW: "1.0"
+      XT_CMD_WINDOW_FREE: "2.0"
+      XT_HW_WIDTH: "0.3"
+      XT_HW_SELFCOL: "soft"
+      XT_HW_SELFPROX_W: "-0.3"
+      XT_HW_LATENCY: "1,2"
+      XT_INFEASIBLE_W: "-0.01"
+      XT_HW_WHEEL_CLIP: "45"
+
+  - id: stage_03_stride_imitation
+    kind: train
+    task: xTerra-Mjlab-Velocity-PlanAVCStride-Dhav1w
+    seed: 2
+    warm_start: stage_02_velocity_tracking
+    max_iterations: 1500
+    pick_iter: 1499
+    env:
+      XT_V11_STRAFE: "1"
+      XT_CMD_WINDOW: "1.0"
+      XT_CMD_WINDOW_FREE: "2.0"
+      XT_HW_WIDTH: "0.3"
+      XT_HW_SELFCOL: "soft"
+      XT_HW_SELFPROX_W: "-0.5"
+      XT_HW_LATENCY: "1,2"
+      XT_INFEASIBLE_W: "-0.01"
+      XT_HW_THIGH_DRIVE: "0.5"
+      XT_HW_THIGH_VFROM: "3.5"
+      XT_HW_WHEEL_CLIP: "45"
+
+  - id: stage_04_high_speed_stride
+    kind: train
+    task: xTerra-Mjlab-Velocity-PlanAVCP2S-Dhav1w
+    seed: 2
+    warm_start: stage_03_stride_imitation
+    max_iterations: 1500
+    pick_iter: 1499
+    env:
+      XT_V11_STRAFE: "1"
+      XT_CMD_WINDOW: "1.0"
+      XT_CMD_WINDOW_FREE: "2.0"
+      XT_HW_WIDTH: "0.3"
+      XT_HW_SELFCOL: "term"
+      XT_HW_SELFCOL_TERM_ITER: "100"
+      XT_HW_SELFPROX_W: "-1.0"
+      XT_HW_LATENCY: "1,2"
+      XT_INFEASIBLE_W: "-0.01"
+      XT_HW_THIGH_DRIVE: "0.5"
+      XT_HW_THIGH_VFROM: "3.5"
+      XT_HW_WHEEL_CLIP: "45"
+
+  - id: stage_05_robustness
+    kind: train
+    task: xTerra-Mjlab-Velocity-PlanAVCP2B-Dhav1w
+    seed: 2
+    warm_start: stage_04_high_speed_stride
+    max_iterations: 2000
+    pick_iter: 1999
+    env:
+      XT_V11_STRAFE: "1"
+      XT_CMD_WINDOW: "1.0"
+      XT_CMD_WINDOW_FREE: "2.0"
+      XT_HW_WIDTH: "0.6"
+      XT_HW_SELFCOL: "term"
+      XT_HW_SELFCOL_TERM_ITER: "0"
+      XT_HW_SELFPROX_W: "-1.0"
+      XT_HW_LATENCY: "1,4"
+      XT_INFEASIBLE_W: "-0.02"
+      XT_HW_CONTROL: "0.5"
+      XT_HW_PROMOTE_ERR: "0.20"
+      XT_HW_THIGH_DRIVE: "0.75"
+      XT_HW_THIGH_VFROM: "4.0"
+      XT_HW_WHEEL_CLIP: "45"
+
+  - id: stage_06_control_refinement
+    kind: train
+    task: xTerra-Mjlab-Velocity-PlanAVCP2C-Dhav1w
+    seed: 2
+    warm_start: stage_05_robustness
+    max_iterations: 2000
+    pick_iter: 1800
+    env:
+      XT_V11_STRAFE: "1"
+      XT_CMD_WINDOW: "1.0"
+      XT_CMD_WINDOW_FREE: "2.0"
+      XT_HW_WIDTH: "0.6"
+      XT_HW_SELFCOL: "term"
+      XT_HW_SELFCOL_TERM_ITER: "0"
+      XT_HW_SELFPROX_W: "-1.0"
+      XT_HW_LATENCY: "1,4"
+      XT_INFEASIBLE_W: "-0.02"
+      XT_HW_CONTROL: "1.0"
+      XT_HW_PROMOTE_ERR: "0.20"
+      XT_HW_DEMOTE_ERR: "0.30"
+      XT_ECOT_W: "-0.05"
+      XT_HW_GRASS: "0.3"
+      XT_HW_POS_REWARD: "1"
+      XT_HW_THIGH_DRIVE: "1.0"
+      XT_HW_THIGH_VFROM: "4.6"
+      XT_HW_WHEEL_CLIP: "45"
+
+  # ---- Stage 7: Critic Expansion (actor frozen, 1138 -> 1211 privileged dims) ----
+  - id: stage_07_critic_expansion
+    kind: train
+    task: xTerra-Mjlab-Velocity-PlanAVCP2C-Dhav1w
+    seed: 2
+    warm_start: stage_06_control_refinement
+    num_envs: 1536
+    max_iterations: 251
+    pick_iter: 250
+    env:
+      XT_V11_STRAFE: "1"
+      XT_V5_PRIV2: "1"
+      XT_CRITIC_DERATE: "1"
+      XT_CRITIC_WARMUP_MIN_ITERS: "251"
+      XT_CRITIC_WARMUP_MAX_ITERS: "251"
+      XTERRA_WARM_START_STRICT: "0"
+      XT_HW_WIDTH: "0.6"
+      XT_HW_LATENCY: "1,4"
+      XT_HW_CONTROL: "1.0"
+      XT_ECOT_W: "-0.05"
+      XT_HW_GRASS: "0.3"
+      XT_HW_WHEEL_CLIP: "45"
+
+  # ---- Stage 8a: Terrain & Clearance (cap 5.0 -> 6.0 m/s, flat leg anchor) ----
+  - id: stage_08a_terrain_clearance
+    kind: train
+    task: xTerra-Mjlab-Velocity-PlanAVCP2DMid-Dhav1w
+    seed: 11
+    warm_start: stage_07_critic_expansion
+    max_iterations: 601
+    pick_iter: 600
+    env:
+      XT_V13_CAP: "1"
+      XT_V13_STRIDE: "1"
+      XT_V13_CAP_GATE: "straight"
+      XT_V13_MIMIC_W: "0"
+      XT_V13_MONITOR: "1"
+      XT_V13_PAY_HARD: "0.3"
+      XT_V13_LR_FIXED: "1"
+      XT_V13_CAP_START: "5.0"
+      XT_V13_CAP_PROMOTE: "0.30"
+      XT_V13_CAP_GAP: "60"
+      XT_V15_CAP_MAX: "6.0"
+      XT_V15_CLEAR_W: "-4000"
+      XT_V15_WHEEL_SOFT: "45"
+      XT_V5_PRIV2: "1"
+      XT_CRITIC_DERATE: "1"
+      XT_V15_ANCHOR_FLAT: "1"
+      XT_ANCHOR_COEF: "1.0"
+      XT_ANCHOR_VX_MIN: "0.3"
+      XT_ANCHOR_VX_MAX: "5.2"
+      XT_ANCHOR_YAW_MAX: "0.05"
+      XT_ANCHOR_LEGS: "1"
+      XT_V92_EXEMPT_EXTRA: "under_speed,forward_speed_band"
+      XT_V92_YAW_DEADBAND: "0.1"
+      XT_HW_WIDTH: "0.8"
+      XT_HW_LATENCY: "1,4"
+      XT_HW_WHEEL_CLIP: "45"
+
+  # ---- Stage 8b (Report 9a): Safety Distillation ----
+  - id: stage_08b_safety_distill
+    kind: train
+    task: xTerra-Mjlab-Velocity-PlanAVCP2DMid-Dhav1w
+    seed: 67
+    warm_start: stage_08a_terrain_clearance
+    requires_teacher: stance_teacher
+    max_iterations: 1001
+    pick_iter: 1000
+    env:
+      XT_V13_CAP: "1"
+      XT_V13_STRIDE: "1"
+      XT_V13_CAP_GATE: "straight"
+      XT_V13_MIMIC_W: "0"
+      XT_V13_MONITOR: "1"
+      XT_V13_PAY_HARD: "0.3"
+      XT_V13_LR_FIXED: "1"
+      XT_LR: "4e-5"
+      XT_V16_EPOCHS: "3"
+      XT_STD_MAX_LEG: "0.45"
+      XT_V13_CAP_START: "6.5"
+      XT_V15_CAP_MAX: "6.5"
+      XT_V13_CAP_PROMOTE: "0.30"
+      XT_V13_CAP_GAP: "60"
+      XT_V15_CLEAR_W: "-4000"
+      XT_V15_WHEEL_SOFT: "45"
+      XT_V15_STEP_V: "3.45"
+      XT_V14_ROUGH_W: "-4"
+      XT_V14_ROUGH_CAP: "3.5"
+      XT_V14_SMOOTH_GATE: "1"
+      XT_V16_CONTACT_FLOOR: "80"
+      XT_V5_PRIV2: "1"
+      XT_CRITIC_DERATE: "1"
+      XT_V15_ANCHOR_FLAT: "1"
+      XT_ANCHOR_COEF: "1.0"
+      XT_ANCHOR_VX_MIN: "0.3"
+      XT_ANCHOR_VX_MAX: "5.2"
+      XT_ANCHOR_YAW_MAX: "0.05"
+      XT_ANCHOR_LEGS: "1"
+      XT_V16_KL_COEF: "0.02"
+      XT_V16_TERRAIN_INIT: "9"
+      XT_V16_FLOOR_RAMP: "0"
+      XT_HW_TERM_ITER_MIN: "0"
+      XT_CRITIC_WARMUP_MIN_ITERS: "30"
+      XT_CRITIC_WARMUP_MAX_ITERS: "30"
+      XT_V16_WARMUP_UNCLIPPED: "1"
+      XT_V16_UNCLIPPED_AFTER: "20"
+      XT_V16_FREEZE_NORM: "1"
+      XT_V16_DISTILL_TEACHER: "@TEACHER:stance_teacher@"
+      XT_V16_DISTILL_COEF: "0.05"
+      XT_V92_EXEMPT_EXTRA: "under_speed,forward_speed_band,yaw_undershoot,under_speed_rough"
+      XT_V92_YAW_DEADBAND: "0.1"
+      XT_HW_WIDTH: "0.8"
+      XT_HW_LATENCY: "1,4"
+      XT_HW_WHEEL_CLIP: "45"
+
+  # ---- Fast Sprint Teacher (flat high-speed specialist for Stage 8c) ----
+  - id: sprint_teacher
+    kind: train
+    task: xTerra-Mjlab-Velocity-PlanAVCP2DMid-Dhav1w
+    seed: 91
+    warm_start: stage_08a_terrain_clearance
+    export_teacher: sprint_teacher
+    max_iterations: 901
+    pick_iter: 900
+    env:
+      XT_V13_CAP: "1"
+      XT_V13_STRIDE: "1"
+      XT_V13_CAP_GATE: "straight"
+      XT_V13_MIMIC_W: "0"
+      XT_V13_MONITOR: "1"
+      XT_V13_PAY_HARD: "0.3"
+      XT_V13_LR_FIXED: "1"
+      XT_LR: "4e-5"
+      XT_V16_EPOCHS: "3"
+      XT_STD_MAX_LEG: "0.45"
+      XT_V13_CAP_START: "6.5"
+      XT_V15_CAP_MAX: "6.5"
+      XT_V15_CLEAR_W: "-4000"
+      XT_V15_WHEEL_SOFT: "45"
+      XT_V5_PRIV2: "1"
+      XT_CRITIC_DERATE: "1"
+      XT_V16_KL_COEF: "0.05"
+      XT_V16_FREEZE_NORM: "1"
+      XT_V16_THIGH_W: "2.0"
+      XT_HW_TERRAIN: "flat"
+      XT_HW_WIDTH: "0.8"
+      XT_HW_LATENCY: "1,4"
+      XT_HW_WHEEL_CLIP: "45"
+
+  # ---- Stage 8c (Report 9b): Dual-Teacher Dash ----
+  - id: stage_08c_dual_teacher_dash
+    kind: train
+    task: xTerra-Mjlab-Velocity-PlanAVCP2DMid-Dhav1w
+    seed: 101
+    warm_start: stage_08b_safety_distill
+    export_teacher: stage_08b_teacher
+    requires_teacher: sprint_teacher
+    max_iterations: 401
+    pick_iter: 400
+    env:
+      XT_V13_CAP: "1"
+      XT_V13_STRIDE: "1"
+      XT_V13_CAP_GATE: "straight"
+      XT_V13_MIMIC_W: "0"
+      XT_V13_MONITOR: "1"
+      XT_V13_PAY_HARD: "0.3"
+      XT_V13_LR_FIXED: "1"
+      XT_LR: "4e-5"
+      XT_V16_EPOCHS: "3"
+      XT_STD_MAX_LEG: "0.45"
+      XT_V13_CAP_START: "6.5"
+      XT_V15_CAP_MAX: "6.5"
+      XT_V15_CLEAR_W: "-4000"
+      XT_V15_WHEEL_SOFT: "45"
+      XT_V15_STEP_V: "3.45"
+      XT_V14_ROUGH_W: "-4"
+      XT_V14_ROUGH_CAP: "3.5"
+      XT_V14_SMOOTH_GATE: "1"
+      XT_V14_CALF_W: "-1"
+      XT_V14_CALF_R0: "0.85"
+      XT_V16_CONTACT_FLOOR: "80"
+      XT_V16_CLEAR_IPSI: "0.30"
+      XT_V5_PRIV2: "1"
+      XT_CRITIC_DERATE: "1"
+      XT_V15_ANCHOR_FLAT: "1"
+      XT_ANCHOR_COEF: "1.0"
+      XT_ANCHOR_VX_MIN: "0.3"
+      XT_ANCHOR_VX_MAX: "5.2"
+      XT_ANCHOR_YAW_MAX: "0.05"
+      XT_ANCHOR_LEGS: "1"
+      XT_V16_KL_COEF: "0.02"
+      XT_V17_KL_HIGH_SCALE: "0.1"
+      XT_V17_KL_HIGH_VX: "5.2"
+      XT_V17_KL_HIGH_FLAT_ONLY: "1"
+      XT_V16_TERRAIN_INIT: "9"
+      XT_V16_FLOOR_RAMP: "0"
+      XT_HW_TERM_ITER_MIN: "0"
+      XT_CRITIC_WARMUP_MIN_ITERS: "30"
+      XT_CRITIC_WARMUP_MAX_ITERS: "30"
+      XT_V16_WARMUP_UNCLIPPED: "1"
+      XT_V16_UNCLIPPED_AFTER: "20"
+      XT_V16_FREEZE_NORM: "1"
+      XT_V16_DISTILL_TEACHER: "@TEACHER:stage_08b_teacher@"
+      XT_V16_DISTILL_REGION: "notfast"
+      XT_V16_DISTILL_COEF: "0.05"
+      XT_V16_DISTILL2_TEACHER: "@TEACHER:sprint_teacher@"
+      XT_V16_DISTILL2_COEF: "0.2"
+      XT_V16_FAST_VX: "5.2"
+      XT_V92_EXEMPT_EXTRA: "under_speed,forward_speed_band,yaw_undershoot,under_speed_rough,calf_speed_soft"
+      XT_V92_YAW_DEADBAND: "0.1"
+      XT_HW_WIDTH: "0.8"
+      XT_HW_LATENCY: "1,4"
+      XT_HW_WHEEL_CLIP: "45"
+
+  # ---- Stage 9a (Report 9c): Wheel Torque & Balance (official leg curve + 60% linear wheel) ----
+  - id: stage_09a_wheel_balance
+    kind: train
+    task: xTerra-Mjlab-Velocity-PlanAVCP2DMid-Dhav1w
+    seed: 202
+    warm_start: stage_08c_dual_teacher_dash
+    requires_teacher: stance_teacher
+    max_iterations: 401
+    pick_iter: 400
+    env:
+      XT_V13_CAP: "1"
+      XT_V13_STRIDE: "1"
+      XT_V13_CAP_GATE: "straight"
+      XT_V13_MIMIC_W: "0"
+      XT_V13_MONITOR: "1"
+      XT_V13_PAY_HARD: "0.3"
+      XT_V13_LR_FIXED: "1"
+      XT_LR: "4e-5"
+      XT_V16_EPOCHS: "3"
+      XT_STD_MAX_LEG: "0.45"
+      XT_V13_CAP_START: "6.5"
+      XT_V15_CAP_MAX: "6.5"
+      XT_V15_CLEAR_W: "-4000"
+      XT_V15_WHEEL_SOFT: "45"
+      XT_V15_STEP_V: "3.45"
+      XT_V14_ROUGH_W: "-4"
+      XT_V14_ROUGH_CAP: "3.5"
+      XT_V14_SMOOTH_GATE: "1"
+      XT_V14_CALF_W: "-1"
+      XT_V14_CALF_R0: "0.92"
+      XT_V16_WHEEL_LINEAR: "0.6"
+      XT_V16_WHEEL_CLIP: "40"
+      XT_V16_LEG_OFFICIAL: "1"
+      XT_V16_CLEAR_IPSI: "0.32"
+      XT_V16_CLOSE_W: "-500"
+      XT_V16_CLOSE_D0: "0.25"
+      XT_V16_CONTACT_FLOOR: "100"
+      XT_V16_PDDR: "0.75,1.25"
+      XT_V16_MISSED: "0.20,0.5"
+      XT_V16_YAW_W: "-20"
+      XT_V17_HIGH_US_W: "-8"
+      XT_V17_HIGH_US_FROM: "5.0"
+      XT_V5_PRIV2: "1"
+      XT_CRITIC_DERATE: "1"
+      XT_ANCHOR_COEF: "0"
+      XT_V16_KL_COEF: "0.008"
+      XT_V16_TERRAIN_INIT: "9"
+      XT_V16_FLOOR_RAMP: "0"
+      XT_HW_TERM_ITER_MIN: "0"
+      XT_CRITIC_WARMUP_MIN_ITERS: "30"
+      XT_CRITIC_WARMUP_MAX_ITERS: "30"
+      XT_V16_WARMUP_UNCLIPPED: "1"
+      XT_V16_UNCLIPPED_AFTER: "20"
+      XT_V16_FREEZE_NORM: "1"
+      XT_V16_DISTILL_TEACHER: "@TEACHER:stance_teacher@"
+      XT_V16_DISTILL_COEF: "0.3"
+      XT_V16_DISTILL_REGION: "all"
+      XT_V16_DISTILL_JW: "1,1,0.2"
+      XT_V92_EXEMPT_EXTRA: "under_speed,forward_speed_band,yaw_undershoot,under_speed_rough,calf_speed_soft,under_speed_dash"
+      XT_V92_YAW_DEADBAND: "0.1"
+      XT_HW_WIDTH: "0.8"
+      XT_HW_LATENCY: "1,4"
+
+  # ---- Stage 9b (Report 9d): Guarded Speed & Torque Limits ----
+  - id: stage_09b_guarded_limits
+    kind: train
+    task: xTerra-Mjlab-Velocity-PlanAVCP2DMid-Dhav1w
+    seed: 3
+    warm_start: stage_09a_wheel_balance
+    requires_teacher: stance_teacher
+    max_iterations: 101
+    pick_iter: 100
+    env:
+      XT_V13_CAP: "1"
+      XT_V13_STRIDE: "1"
+      XT_V13_CAP_GATE: "straight"
+      XT_V13_MIMIC_W: "0"
+      XT_V13_MONITOR: "1"
+      XT_V13_PAY_HARD: "0.3"
+      XT_V13_LR_FIXED: "1"
+      XT_LR: "4e-5"
+      XT_V16_EPOCHS: "3"
+      XT_STD_MAX_LEG: "0.45"
+      XT_V13_CAP_START: "6.5"
+      XT_V15_CAP_MAX: "6.5"
+      XT_V15_CLEAR_W: "-4000"
+      XT_V15_WHEEL_SOFT: "40"
+      XT_V15_STEP_V: "3.45"
+      XT_V14_ROUGH_W: "-4"
+      XT_V14_ROUGH_CAP: "3.5"
+      XT_V14_SMOOTH_GATE: "1"
+      XT_V14_US_FROM: "2.5"
+      XT_V14_CALF_W: "-2"
+      XT_V14_CALF_R0: "0.82"
+      XT_V14_CALF_RLIM: "0.92"
+      XT_V91_BSPD_R0: "0.85"
+      XT_V91_BSPD_RLIM: "0.92"
+      XT_V91_BSPD_WIDTH: "0.02"
+      XT_V91_BTQ_R0: "0.85"
+      XT_V91_BTQ_RLIM: "0.95"
+      XT_V91_BTQ_W: "-1.5"
+      XT_V18_WTQ_W: "-1"
+      XT_V18_WTQ_R0: "1.0"
+      XT_V18_WTQ_RLIM: "1.15"
+      XT_V18_ROUGH_CAP: "3.6"
+      XT_V18_ROUGH_CAP_W: "-4"
+      XT_V18_LAG: "0.3"
+      XT_V18_RW: "action_rate:x2"
+      XT_V16_WHEEL_LINEAR: "0.85"
+      XT_V16_WHEEL_CLIP: "45"
+      XT_V16_LEG_OFFICIAL: "1"
+      XT_V16_CLEAR_IPSI: "0.32"
+      XT_V16_CLOSE_W: "-500"
+      XT_V16_CLOSE_D0: "0.25"
+      XT_V16_CONTACT_FLOOR: "100"
+      XT_V16_PDDR: "0.75,1.25"
+      XT_V16_MISSED: "0.20,0.5"
+      XT_V16_YAW_W: "-20"
+      XT_V17_HIGH_US_W: "-16"
+      XT_V17_HIGH_US_FROM: "4.8"
+      XT_V5_PRIV2: "1"
+      XT_CRITIC_DERATE: "1"
+      XT_ANCHOR_COEF: "0"
+      XT_V16_KL_COEF: "0.008"
+      XT_V16_TERRAIN_INIT: "9"
+      XT_V16_FLOOR_RAMP: "0"
+      XT_HW_TERM_ITER_MIN: "0"
+      XT_CRITIC_WARMUP_MIN_ITERS: "30"
+      XT_CRITIC_WARMUP_MAX_ITERS: "30"
+      XT_V16_WARMUP_UNCLIPPED: "1"
+      XT_V16_UNCLIPPED_AFTER: "20"
+      XT_V16_FREEZE_NORM: "1"
+      XT_V16_DISTILL_TEACHER: "@TEACHER:stance_teacher@"
+      XT_V16_DISTILL_COEF: "0.08"
+      XT_V16_DISTILL_REGION: "all"
+      XT_V16_DISTILL_JW: "1,1,0"
+      XT_V92_EXEMPT_EXTRA: "under_speed,forward_speed_band,yaw_undershoot,under_speed_rough,calf_speed_soft,under_speed_dash,wheel_torque_barrier,over_speed_rough"
+      XT_V92_YAW_DEADBAND: "0.1"
+      XT_HW_WIDTH: "0.8"
+      XT_HW_LATENCY: "1,4"
+
+  # ---- Stage 9c (Report 9e / FLASH-HighSpeed): Final Speed & Stability ----
+  - id: stage_09c_speed_stability
+    kind: train
+    task: xTerra-Mjlab-Velocity-PlanAVCP2DMid-Dhav1w
+    seed: 83
+    warm_start: stage_09b_guarded_limits
+    export_teacher: highspeed_teacher
+    requires_teacher: stance_teacher
+    save_interval: 25
+    max_iterations: 101
+    pick_iter: 100
+    env:
+      XT_V13_CAP: "1"
+      XT_V13_STRIDE: "1"
+      XT_V13_CAP_GATE: "straight"
+      XT_V13_MIMIC_W: "0"
+      XT_V13_MONITOR: "1"
+      XT_V13_PAY_HARD: "0.3"
+      XT_V13_LR_FIXED: "1"
+      XT_LR: "4e-5"
+      XT_V16_EPOCHS: "3"
+      XT_STD_MAX_LEG: "0.45"
+      XT_STD_ANNEAL: "30:95:0.40:0.37"
+      XT_ENTROPY_COEF: "0.003"
+      XT_V13_CAP_START: "6.5"
+      XT_V15_CAP_MAX: "7.0"
+      XT_V15_CLEAR_W: "-4000"
+      XT_V15_WHEEL_SOFT: "40"
+      XT_V15_STEP_V: "3.45"
+      XT_V14_ROUGH_W: "-4"
+      XT_V14_ROUGH_CAP: "3.5"
+      XT_V14_SMOOTH_GATE: "1"
+      XT_V14_US_FROM: "2.5"
+      XT_V14_CALF_W: "-2"
+      XT_V14_CALF_R0: "0.85"
+      XT_V14_CALF_RLIM: "0.95"
+      XT_V91_BSPD_R0: "0.85"
+      XT_V91_BSPD_RLIM: "0.92"
+      XT_V91_BSPD_WIDTH: "0.02"
+      XT_V91_BTQ_R0: "0.85"
+      XT_V91_BTQ_RLIM: "0.95"
+      XT_V91_BTQ_W: "-4"
+      XT_V18_WTQ_W: "-2"
+      XT_V18_WTQ_R0: "0.92"
+      XT_V18_WTQ_RLIM: "1.02"
+      XT_V18_ROUGH_CAP: "3.6"
+      XT_V18_ROUGH_CAP_W: "-4"
+      XT_V18_RAMP: "0.10"
+      XT_V18_TRENCH: "0.08"
+      XT_V18_CREEP_W: "-10"
+      XT_V18_LAG: "0.3"
+      XT_V18_RW: "action_rate:x2"
+      XT_V10_STOP_W: "-3"
+      XT_V10_ENTRY_W: "-100"
+      XT_V16_THIGH_W: "6"
+      XT_V16_WHEEL_LINEAR: "0.85"
+      XT_V16_WHEEL_CLIP: "45"
+      XT_V16_LEG_OFFICIAL: "1"
+      XT_V16_CLEAR_IPSI: "0.32"
+      XT_V16_CLOSE_W: "-500"
+      XT_V16_CLOSE_D0: "0.25"
+      XT_V16_CONTACT_FLOOR: "100"
+      XT_V16_PDDR: "0.75,1.25"
+      XT_V16_MISSED: "0.20,0.5"
+      XT_V16_YAW_W: "-20"
+      XT_V17_HIGH_US_W: "-24"
+      XT_V17_HIGH_US_FROM: "5.0"
+      XT_V5_PRIV2: "1"
+      XT_CRITIC_DERATE: "1"
+      XT_ANCHOR_COEF: "0"
+      XT_V16_KL_COEF: "0.04"
+      XT_V16_TERRAIN_INIT: "9"
+      XT_V16_FLOOR_RAMP: "0"
+      XT_HW_TERM_ITER_MIN: "0"
+      XT_CRITIC_WARMUP_MIN_ITERS: "30"
+      XT_CRITIC_WARMUP_MAX_ITERS: "30"
+      XT_V16_WARMUP_UNCLIPPED: "1"
+      XT_V16_UNCLIPPED_AFTER: "20"
+      XT_V16_FREEZE_NORM: "1"
+      XT_V16_DISTILL_TEACHER: "@TEACHER:stance_teacher@"
+      XT_V16_DISTILL_COEF: "0.08"
+      XT_V16_DISTILL_REGION: "all"
+      XT_V16_DISTILL_JW: "1,1,0"
+      XT_V92_EXEMPT_EXTRA: "under_speed,forward_speed_band,yaw_undershoot,under_speed_rough,calf_speed_soft,under_speed_dash,wheel_torque_barrier,over_speed_rough,stand_creep"
+      XT_V92_YAW_DEADBAND: "0.1"
+      XT_HW_WIDTH: "0.8"
+      XT_HW_LATENCY: "1,4"
+
+  # ---- Stage 9d (Report 9f): Low-Speed Habit Removal & Posture ----
+  - id: stage_09d_habit_removal
+    kind: train
+    task: xTerra-Mjlab-Velocity-PlanAVCP2DMid-Dhav1w
+    seed: 302
+    warm_start: stage_09c_speed_stability
+    requires_teacher: stance_teacher
+    save_interval: 25
+    max_iterations: 101
+    pick_iter: 100
+    env:
+      XT_V13_CAP: "1"
+      XT_V13_STRIDE: "1"
+      XT_V13_CAP_GATE: "straight"
+      XT_V13_MIMIC_W: "0"
+      XT_V13_MONITOR: "1"
+      XT_V13_PAY_HARD: "0.3"
+      XT_V13_LR_FIXED: "1"
+      XT_LR: "4e-5"
+      XT_V16_EPOCHS: "3"
+      XT_STD_MAX_LEG: "0.45"
+      XT_STD_ANNEAL: "30:95:0.34:0.31"
+      XT_ENTROPY_COEF: "0.003"
+      XT_V13_CAP_START: "6.5"
+      XT_V15_CAP_MAX: "7.0"
+      XT_V15_CLEAR_W: "-4000"
+      XT_V15_WHEEL_SOFT: "40"
+      XT_V15_STEP_V: "3.45"
+      XT_V14_ROUGH_W: "-4"
+      XT_V14_ROUGH_CAP: "3.5"
+      XT_V14_SMOOTH_GATE: "1"
+      XT_V14_US_FROM: "2.5"
+      XT_V14_CALF_W: "-2"
+      XT_V14_CALF_R0: "0.85"
+      XT_V14_CALF_RLIM: "0.95"
+      XT_V91_BSPD_R0: "0.85"
+      XT_V91_BSPD_RLIM: "0.92"
+      XT_V91_BSPD_WIDTH: "0.02"
+      XT_V91_BTQ_R0: "0.85"
+      XT_V91_BTQ_RLIM: "0.95"
+      XT_V91_BTQ_W: "-4"
+      XT_V18_WTQ_W: "-2"
+      XT_V18_WTQ_R0: "0.92"
+      XT_V18_WTQ_RLIM: "1.02"
+      XT_V18_ROUGH_CAP: "3.6"
+      XT_V18_ROUGH_CAP_W: "-4"
+      XT_V18_RAMP: "0.10"
+      XT_V18_TRENCH: "0.08"
+      XT_V18_CREEP_W: "-10"
+      XT_V18_LAG: "0.3"
+      XT_V18_RW: "action_rate:x2"
+      XT_V10_STOP_W: "-3"
+      XT_V10_ENTRY_W: "-100"
+      XT_V16_THIGH_W: "6"
+      XT_V16_WHEEL_LINEAR: "0.85"
+      XT_V16_WHEEL_CLIP: "45"
+      XT_V16_LEG_OFFICIAL: "1"
+      XT_V16_CLEAR_IPSI: "0.32"
+      XT_V16_CLOSE_W: "-500"
+      XT_V16_CLOSE_D0: "0.25"
+      XT_V16_CONTACT_FLOOR: "100"
+      XT_V16_PDDR: "0.75,1.25"
+      XT_V16_MISSED: "0.20,0.5"
+      XT_V16_YAW_W: "-20"
+      XT_V17_HIGH_US_W: "-24"
+      XT_V17_HIGH_US_FROM: "5.0"
+      XT_V19_YAWLIFT_W: "-16"
+      XT_V19_LAUNCHLIFT_W: "-16"
+      XT_V19_LIFT_SMOOTH: "1"
+      XT_V19_SPLAY_W: "-40"
+      XT_V19_SPLAY_TURN: "4"
+      XT_V19_SPLAY_VMAX: "2.0"
+      XT_V19_YAWMOV_W: "-20"
+      XT_V19_INPOSE_W: "-4"
+      XT_V19_PITCH_W: "0"
+      XT_V19_SPLAY_FB: "0"
+      XT_V5_PRIV2: "1"
+      XT_CRITIC_DERATE: "1"
+      XT_ANCHOR_COEF: "0"
+      XT_V16_KL_COEF: "0.04"
+      XT_V16_TERRAIN_INIT: "9"
+      XT_V16_FLOOR_RAMP: "0"
+      XT_HW_TERM_ITER_MIN: "0"
+      XT_CRITIC_WARMUP_MIN_ITERS: "30"
+      XT_CRITIC_WARMUP_MAX_ITERS: "30"
+      XT_V16_WARMUP_UNCLIPPED: "1"
+      XT_V16_UNCLIPPED_AFTER: "20"
+      XT_V16_FREEZE_NORM: "1"
+      XT_V16_DISTILL_TEACHER: "@TEACHER:stance_teacher@"
+      XT_V16_DISTILL_COEF: "0.08"
+      XT_V16_DISTILL_REGION: "all"
+      XT_V16_DISTILL_JW: "1,1,0"
+      XT_V92_EXEMPT_EXTRA: "under_speed,forward_speed_band,yaw_undershoot,under_speed_rough,calf_speed_soft,under_speed_dash,wheel_torque_barrier,over_speed_rough,stand_creep,launch_lift,hip_splay,yaw_band_moving,inplace_pose"
+      XT_V92_YAW_DEADBAND: "0.1"
+      XT_HW_WIDTH: "0.8"
+      XT_HW_LATENCY: "1,4"
+
+  # ---- Stage 9e (Report 9g / FINAL FLASH FLASH): Wheel-Cap Robustness ----
+  - id: stage_09e_wheel_cap_robustness
+    kind: train
+    task: xTerra-Mjlab-Velocity-PlanAVCP2DMid-Dhav1w
+    seed: 302
+    warm_start: stage_09d_habit_removal
+    requires_teacher: highspeed_teacher
+    save_interval: 25
+    max_iterations: 101
+    pick_iter: 100
+    env:
+      XT_V13_CAP: "1"
+      XT_V13_STRIDE: "1"
+      XT_V13_CAP_GATE: "straight"
+      XT_V13_MIMIC_W: "0"
+      XT_V13_MONITOR: "1"
+      XT_V13_PAY_HARD: "0.5"
+      XT_V13_LR_FIXED: "1"
+      XT_LR: "4e-5"
+      XT_V16_EPOCHS: "3"
+      XT_STD_MAX_LEG: "0.45"
+      XT_STD_ANNEAL: "30:85:0.28:0.25"
+      XT_ENTROPY_COEF: "0.003"
+      XT_V13_CAP_START: "6.5"
+      XT_V15_CAP_MAX: "7.0"
+      XT_V15_CLEAR_W: "-4000"
+      XT_V15_WHEEL_SOFT: "40"
+      XT_V15_STEP_V: "3.45"
+      XT_V14_ROUGH_W: "-4"
+      XT_V14_ROUGH_CAP: "3.5"
+      XT_V14_SMOOTH_GATE: "1"
+      XT_V14_US_FROM: "2.5"
+      XT_V14_REV_W: "-4"
+      XT_V14_PITCH: "0.10"
+      XT_V14_GRASS_MODE: "0.6"
+      XT_V14_CALF_W: "-2"
+      XT_V14_CALF_R0: "0.85"
+      XT_V14_CALF_RLIM: "0.95"
+      XT_V91_BSPD_R0: "0.85"
+      XT_V91_BSPD_RLIM: "0.92"
+      XT_V91_BSPD_WIDTH: "0.02"
+      XT_V91_BTQ_R0: "0.85"
+      XT_V91_BTQ_RLIM: "0.95"
+      XT_V91_BTQ_W: "-4"
+      XT_V18_WTQ_W: "-2"
+      XT_V18_WTQ_R0: "0.92"
+      XT_V18_WTQ_RLIM: "1.02"
+      XT_V18_ROUGH_CAP: "3.6"
+      XT_V18_ROUGH_CAP_W: "-4"
+      XT_V18_RAMP: "0.15"
+      XT_V18_RAMP_DEG: "27"
+      XT_V18_TRENCH: "0.08"
+      XT_V18_CREEP_W: "-10"
+      XT_V18_LAG: "0.5"
+      XT_V18_RW: "action_rate:x2"
+      XT_V10_STOP_W: "-3"
+      XT_V10_ENTRY_W: "-100"
+      XT_V16_THIGH_W: "6"
+      XT_V16_WHEEL_LINEAR: "0.79"
+      XT_V16_WHEEL_CLIP: "45"
+      XT_V16_LEG_OFFICIAL: "1"
+      XT_V16_CLEAR_IPSI: "0.32"
+      XT_V16_CLOSE_W: "-500"
+      XT_V16_CLOSE_D0: "0.25"
+      XT_V16_CONTACT_FLOOR: "100"
+      XT_V16_PDDR: "0.75,1.25"
+      XT_V16_MISSED: "0.2,0.7"
+      XT_V16_YAW_W: "-20"
+      XT_V17_HIGH_US_W: "-24"
+      XT_V17_HIGH_US_FROM: "5.0"
+      XT_V17_KL_HIGH_SCALE: "0.3"
+      XT_V17_KL_HIGH_VX: "5.0"
+      XT_V19_YAWLIFT_W: "-16"
+      XT_V19_LAUNCHLIFT_W: "-16"
+      XT_V19_LIFT_SMOOTH: "1"
+      XT_V19_SPLAY_W: "-40"
+      XT_V19_SPLAY_TURN: "4"
+      XT_V19_SPLAY_VMAX: "2.0"
+      XT_V19_YAWMOV_W: "-20"
+      XT_V19_INPOSE_W: "-4"
+      XT_V19_PITCH_W: "0"
+      XT_V19_SPLAY_FB: "0"
+      XT_R_WCAP: "0.30,0.10,0.15"
+      XT_R_WCAP_RANGE: "32.5,35.5"
+      XT_R_WCAP_POW: "1.5"
+      XT_R_WCAP_START: "42"
+      XT_R_WCAP_RAMP_IT: "200"
+      XT_R_HWW_BOOST: "0.95,1.10"
+      XT_R_KL_CAP: "0.3"
+      XT_R_DASH_UNCAPPED: "1"
+      XT_R_STRAFE_W: "-4"
+      XT_R_CREEP_SLOPE: "3"
+      XT_V5_PRIV2: "1"
+      XT_CRITIC_DERATE: "1"
+      XT_ANCHOR_COEF: "0"
+      XT_V16_KL_COEF: "0.04"
+      XT_V16_TERRAIN_INIT: "9"
+      XT_V16_FLOOR_RAMP: "0"
+      XT_HW_TERM_ITER_MIN: "0"
+      XT_CRITIC_WARMUP_MIN_ITERS: "30"
+      XT_CRITIC_WARMUP_MAX_ITERS: "30"
+      XT_V16_WARMUP_UNCLIPPED: "1"
+      XT_V16_UNCLIPPED_AFTER: "20"
+      XT_V16_FREEZE_NORM: "1"
+      XT_V16_DISTILL_TEACHER: "@TEACHER:stance_teacher@"
+      XT_V16_DISTILL_COEF: "0.08"
+      XT_V16_DISTILL_REGION: "all"
+      XT_V16_DISTILL_JW: "1,1,0"
+      XT_V16_DISTILL2_TEACHER: "@TEACHER:highspeed_teacher@"
+      XT_V16_DISTILL2_COEF: "0.5"
+      XT_V16_FAST_VX: "5.0"
+      XT_V92_EXEMPT_EXTRA: "under_speed,forward_speed_band,yaw_undershoot,under_speed_rough,calf_speed_soft,under_speed_dash,wheel_torque_barrier,over_speed_rough,stand_creep,launch_lift,hip_splay,yaw_band_moving,inplace_pose,strafe_leak,reverse_under_speed"
+      XT_V92_YAW_DEADBAND: "0.1"
+      XT_HW_WIDTH: "0.8"
+      XT_HW_LATENCY: "1,4"
+
+  # ---- Final Export: TorchScript + ACS + Rev Guard + Command Shaper ----
+  - id: export_flash
+    kind: export_final
+    warm_start: stage_09e_wheel_cap_robustness
+    deploy_vx_max: 5.8
+    env:
+      XT_CMD_WINDOW_OVERRIDE: "1.5"
+      XT_CMD_WINDOW_REVGUARD: "1.5"
+      XT_SHAPER: "v_rough=0,kff=0,kp=0,kv=1.0,vmax_add=0.5,kvr=3.0,top_lo=5.4,top_hi=5.8"

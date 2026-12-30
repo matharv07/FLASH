@@ -1,0 +1,598 @@
+<mujoco model="scene_course">
+  <include file="dhav1w.xml"/>
+  <statistic center="0 0 0.2" extent="1.2"/>
+  <visual>
+    <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3" specular="0 0 0"/>
+    <rgba haze="0.15 0.25 0.35 1"/>
+    <global azimuth="120" elevation="-20"/>
+  </visual>
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="3072"/>
+    <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3"
+             markrgb="0.8 0.8 0.8" width="300" height="300"/>
+    <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0.2"/>
+    <material name="stair" rgba="0.45 0.45 0.5 1"/>
+  </asset>
+  <worldbody>
+    <light pos="0 0 3.5" dir="0 0 -1" directional="true"/>
+    <geom name="floor" type="plane" size="0 0 0.05" material="groundplane" contype="1" conaffinity="1"/>
+    <geom name="cdome_0" type="sphere" size="0.227" pos="3.053 -4.089 -0.2042" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_1" type="sphere" size="0.347" pos="3.121 -3.291 -0.3019" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_2" type="sphere" size="0.224" pos="3.017 -2.732 -0.1716" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_3" type="sphere" size="0.254" pos="3.138 -2.530 -0.2041" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_4" type="sphere" size="0.295" pos="3.140 -1.784 -0.2623" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_5" type="sphere" size="0.333" pos="2.818 -1.395 -0.2856" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_6" type="sphere" size="0.389" pos="3.044 -0.745 -0.3289" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_7" type="sphere" size="0.289" pos="3.071 -0.092 -0.2415" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_8" type="sphere" size="0.276" pos="2.860 0.485 -0.2346" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_9" type="sphere" size="0.284" pos="2.995 1.100 -0.2267" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_10" type="sphere" size="0.281" pos="3.028 1.431 -0.2366" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_11" type="sphere" size="0.329" pos="2.958 2.200 -0.2988" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_12" type="sphere" size="0.264" pos="2.840 2.728 -0.2125" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_13" type="sphere" size="0.249" pos="3.145 2.980 -0.2151" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_14" type="sphere" size="0.233" pos="2.981 3.814 -0.2027" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_15" type="sphere" size="0.321" pos="3.513 -4.116 -0.2970" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_16" type="sphere" size="0.382" pos="3.472 -3.384 -0.3535" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_17" type="sphere" size="0.380" pos="3.498 -3.052 -0.3342" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_18" type="sphere" size="0.295" pos="3.527 -2.175 -0.2549" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_19" type="sphere" size="0.301" pos="3.596 -1.609 -0.2433" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_20" type="sphere" size="0.356" pos="3.649 -1.251 -0.3144" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_21" type="sphere" size="0.381" pos="3.517 -0.610 -0.3319" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_22" type="sphere" size="0.387" pos="3.402 -0.062 -0.3294" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_23" type="sphere" size="0.385" pos="3.363 0.540 -0.3255" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_24" type="sphere" size="0.362" pos="3.415 1.132 -0.3065" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_25" type="sphere" size="0.379" pos="3.542 1.397 -0.3269" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_26" type="sphere" size="0.380" pos="3.460 2.065 -0.3421" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_27" type="sphere" size="0.229" pos="3.373 2.689 -0.1838" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_28" type="sphere" size="0.310" pos="3.634 2.964 -0.2596" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_29" type="sphere" size="0.235" pos="3.715 3.533 -0.1814" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_30" type="sphere" size="0.318" pos="4.040 -4.027 -0.2598" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_31" type="sphere" size="0.262" pos="4.007 -3.549 -0.2063" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_32" type="sphere" size="0.317" pos="3.955 -2.981 -0.2732" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_33" type="sphere" size="0.293" pos="4.219 -2.327 -0.2611" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_34" type="sphere" size="0.286" pos="4.222 -1.751 -0.2277" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_35" type="sphere" size="0.248" pos="4.120 -1.214 -0.1944" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_36" type="sphere" size="0.362" pos="4.064 -0.542 -0.3395" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_37" type="sphere" size="0.285" pos="4.067 -0.023 -0.2639" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_38" type="sphere" size="0.342" pos="3.938 0.459 -0.3104" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_39" type="sphere" size="0.234" pos="4.271 0.806 -0.1793" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_40" type="sphere" size="0.388" pos="4.054 1.473 -0.3480" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_41" type="sphere" size="0.369" pos="4.206 1.976 -0.3375" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_42" type="sphere" size="0.391" pos="4.247 2.604 -0.3567" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_43" type="sphere" size="0.360" pos="4.029 3.028 -0.3051" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_44" type="sphere" size="0.350" pos="4.165 3.876 -0.2926" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_45" type="sphere" size="0.337" pos="4.789 -4.097 -0.3101" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_46" type="sphere" size="0.377" pos="4.733 -3.578 -0.3405" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_47" type="sphere" size="0.312" pos="4.674 -2.870 -0.2838" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_48" type="sphere" size="0.320" pos="4.659 -2.508 -0.2607" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_49" type="sphere" size="0.323" pos="4.460 -1.695 -0.2639" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_50" type="sphere" size="0.257" pos="4.581 -1.370 -0.2095" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_51" type="sphere" size="0.236" pos="4.680 -0.661 -0.1776" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_52" type="sphere" size="0.289" pos="4.650 -0.056 -0.2613" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_53" type="sphere" size="0.290" pos="4.482 0.487 -0.2660" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_54" type="sphere" size="0.353" pos="4.794 0.939 -0.2961" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_55" type="sphere" size="0.236" pos="4.810 1.357 -0.2119" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_56" type="sphere" size="0.251" pos="4.792 2.102 -0.2111" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_57" type="sphere" size="0.301" pos="4.717 2.530 -0.2526" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_58" type="sphere" size="0.321" pos="4.653 3.262 -0.2966" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_59" type="sphere" size="0.390" pos="4.533 3.819 -0.3500" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_60" type="sphere" size="0.305" pos="5.078 -3.822 -0.2526" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_61" type="sphere" size="0.378" pos="5.321 -3.410 -0.3310" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_62" type="sphere" size="0.279" pos="5.033 -2.771 -0.2428" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_63" type="sphere" size="0.295" pos="5.390 -2.242 -0.2551" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_64" type="sphere" size="0.357" pos="5.345 -1.959 -0.3079" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_65" type="sphere" size="0.262" pos="5.315 -1.318 -0.2098" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_66" type="sphere" size="0.243" pos="5.147 -0.732 -0.2008" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_67" type="sphere" size="0.367" pos="5.164 -0.342 -0.3171" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_68" type="sphere" size="0.389" pos="5.061 0.478 -0.3359" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_69" type="sphere" size="0.388" pos="5.332 0.921 -0.3284" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_70" type="sphere" size="0.304" pos="5.201 1.598 -0.2474" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_71" type="sphere" size="0.353" pos="5.340 2.128 -0.3205" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_72" type="sphere" size="0.236" pos="5.227 2.444 -0.2001" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_73" type="sphere" size="0.322" pos="5.191 3.122 -0.2850" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_74" type="sphere" size="0.362" pos="5.055 3.867 -0.3147" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_75" type="sphere" size="0.344" pos="5.903 -3.968 -0.3210" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_76" type="sphere" size="0.361" pos="5.777 -3.325 -0.3189" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_77" type="sphere" size="0.290" pos="5.941 -2.958 -0.2621" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_78" type="sphere" size="0.245" pos="5.847 -2.373 -0.2014" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_79" type="sphere" size="0.369" pos="5.837 -1.885 -0.3405" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_80" type="sphere" size="0.238" pos="5.775 -1.256 -0.1824" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_81" type="sphere" size="0.337" pos="5.826 -0.766 -0.3095" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_82" type="sphere" size="0.257" pos="5.697 -0.215 -0.1997" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_83" type="sphere" size="0.372" pos="5.755 0.217 -0.3450" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_84" type="sphere" size="0.318" pos="5.861 0.972 -0.2880" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_85" type="sphere" size="0.333" pos="5.562 1.582 -0.2836" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_86" type="sphere" size="0.320" pos="5.793 1.886 -0.2899" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_87" type="sphere" size="0.250" pos="5.709 2.789 -0.1925" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_88" type="sphere" size="0.277" pos="5.785 3.226 -0.2502" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_89" type="sphere" size="0.264" pos="5.833 3.854 -0.2298" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_90" type="sphere" size="0.267" pos="6.424 -3.967 -0.2274" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_91" type="sphere" size="0.256" pos="6.135 -3.636 -0.2125" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_92" type="sphere" size="0.290" pos="6.483 -3.051 -0.2517" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_93" type="sphere" size="0.346" pos="6.197 -2.254 -0.2998" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_94" type="sphere" size="0.296" pos="6.139 -1.857 -0.2544" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_95" type="sphere" size="0.251" pos="6.123 -1.368 -0.1935" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_96" type="sphere" size="0.302" pos="6.436 -0.576 -0.2662" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_97" type="sphere" size="0.351" pos="6.425 -0.080 -0.2976" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_98" type="sphere" size="0.254" pos="6.374 0.559 -0.2010" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_99" type="sphere" size="0.291" pos="6.396 0.791 -0.2530" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_100" type="sphere" size="0.225" pos="6.185 1.669 -0.2001" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_101" type="sphere" size="0.364" pos="6.232 2.239 -0.3322" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_102" type="sphere" size="0.344" pos="6.174 2.633 -0.2860" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_103" type="sphere" size="0.365" pos="6.485 3.179 -0.3053" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_104" type="sphere" size="0.284" pos="6.407 3.850 -0.2382" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_105" type="sphere" size="0.253" pos="6.861 -4.105 -0.2012" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_106" type="sphere" size="0.352" pos="6.880 -3.436 -0.3046" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_107" type="sphere" size="0.327" pos="6.700 -2.852 -0.2900" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_108" type="sphere" size="0.311" pos="6.925 -2.317 -0.2618" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_109" type="sphere" size="0.341" pos="6.836 -1.882 -0.3109" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_110" type="sphere" size="0.337" pos="6.925 -1.367 -0.2779" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_111" type="sphere" size="0.304" pos="6.862 -0.569 -0.2640" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_112" type="sphere" size="0.366" pos="6.757 -0.282 -0.3171" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_113" type="sphere" size="0.319" pos="6.918 0.349 -0.2752" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_114" type="sphere" size="0.371" pos="7.018 0.907 -0.3439" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_115" type="sphere" size="0.331" pos="7.002 1.326 -0.3022" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_116" type="sphere" size="0.244" pos="6.961 2.091 -0.2153" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_117" type="sphere" size="0.237" pos="6.852 2.721 -0.2072" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_118" type="sphere" size="0.354" pos="6.870 3.031 -0.3303" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_119" type="sphere" size="0.271" pos="6.974 3.661 -0.2381" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_120" type="sphere" size="0.284" pos="7.346 -3.970 -0.2421" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_121" type="sphere" size="0.289" pos="7.453 -3.382 -0.2463" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_122" type="sphere" size="0.275" pos="7.448 -2.865 -0.2407" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_123" type="sphere" size="0.288" pos="7.418 -2.307 -0.2435" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_124" type="sphere" size="0.366" pos="7.425 -1.613 -0.3279" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_125" type="sphere" size="0.268" pos="7.239 -1.106 -0.2103" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_126" type="sphere" size="0.387" pos="7.212 -0.707 -0.3591" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_127" type="sphere" size="0.311" pos="7.553 0.027 -0.2660" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_128" type="sphere" size="0.381" pos="7.528 0.459 -0.3503" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_129" type="sphere" size="0.255" pos="7.377 1.055 -0.2143" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_130" type="sphere" size="0.226" pos="7.321 1.529 -0.1997" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_131" type="sphere" size="0.278" pos="7.375 2.151 -0.2335" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_132" type="sphere" size="0.354" pos="7.484 2.594 -0.2944" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_133" type="sphere" size="0.257" pos="7.527 3.057 -0.2305" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_134" type="sphere" size="0.355" pos="7.374 3.705 -0.3264" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_135" type="sphere" size="0.324" pos="8.092 -4.071 -0.2830" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_136" type="sphere" size="0.347" pos="8.036 -3.586 -0.3148" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_137" type="sphere" size="0.292" pos="7.976 -2.746 -0.2538" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_138" type="sphere" size="0.268" pos="7.876 -2.453 -0.2221" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_139" type="sphere" size="0.319" pos="8.089 -1.888 -0.2722" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_140" type="sphere" size="0.249" pos="7.999 -1.098 -0.2215" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_141" type="sphere" size="0.252" pos="7.804 -0.863 -0.2100" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_142" type="sphere" size="0.303" pos="8.068 -0.334 -0.2679" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_143" type="sphere" size="0.271" pos="7.841 0.345 -0.2417" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_144" type="sphere" size="0.327" pos="8.114 0.918 -0.2906" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_145" type="sphere" size="0.322" pos="8.013 1.562 -0.2975" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_146" type="sphere" size="0.246" pos="8.041 2.164 -0.2020" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_147" type="sphere" size="0.303" pos="7.790 2.532 -0.2462" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_148" type="sphere" size="0.306" pos="8.102 3.134 -0.2551" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_149" type="sphere" size="0.269" pos="8.030 3.630 -0.2129" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_150" type="sphere" size="0.334" pos="8.310 -3.915 -0.2870" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_151" type="sphere" size="0.336" pos="8.572 -3.417 -0.3109" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_152" type="sphere" size="0.288" pos="8.310 -3.022 -0.2502" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_153" type="sphere" size="0.287" pos="8.353 -2.378 -0.2421" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_154" type="sphere" size="0.350" pos="8.580 -1.904 -0.3232" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_155" type="sphere" size="0.335" pos="8.565 -1.277 -0.3092" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_156" type="sphere" size="0.284" pos="8.596 -0.829 -0.2359" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_157" type="sphere" size="0.382" pos="8.660 -0.053 -0.3499" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_158" type="sphere" size="0.347" pos="8.317 0.279 -0.3166" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_159" type="sphere" size="0.351" pos="8.510 0.936 -0.3214" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_160" type="sphere" size="0.300" pos="8.353 1.403 -0.2473" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_161" type="sphere" size="0.255" pos="8.645 2.089 -0.2037" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_162" type="sphere" size="0.303" pos="8.429 2.553 -0.2631" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_163" type="sphere" size="0.373" pos="8.624 3.024 -0.3192" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_164" type="sphere" size="0.291" pos="8.337 3.511 -0.2589" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_165" type="sphere" size="0.304" pos="9.231 -4.165 -0.2524" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_166" type="sphere" size="0.265" pos="8.908 -3.502 -0.2291" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_167" type="sphere" size="0.301" pos="8.971 -2.931 -0.2426" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_168" type="sphere" size="0.229" pos="9.223 -2.531 -0.2051" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_169" type="sphere" size="0.358" pos="9.114 -1.908 -0.3141" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_170" type="sphere" size="0.304" pos="8.985 -1.348 -0.2547" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_171" type="sphere" size="0.369" pos="8.915 -0.859 -0.3188" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_172" type="sphere" size="0.262" pos="9.200 -0.146 -0.2349" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_173" type="sphere" size="0.270" pos="9.032 0.535 -0.2237" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_174" type="sphere" size="0.296" pos="9.149 0.925 -0.2367" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_175" type="sphere" size="0.291" pos="9.180 1.313 -0.2419" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_176" type="sphere" size="0.258" pos="9.050 1.934 -0.2003" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_177" type="sphere" size="0.302" pos="9.074 2.637 -0.2479" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_178" type="sphere" size="0.344" pos="9.177 3.159 -0.2861" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_179" type="sphere" size="0.245" pos="9.209 3.870 -0.1923" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_180" type="sphere" size="0.289" pos="9.455 -3.955 -0.2571" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_181" type="sphere" size="0.246" pos="9.474 -3.349 -0.1920" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_182" type="sphere" size="0.302" pos="9.606 -2.940 -0.2503" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_183" type="sphere" size="0.294" pos="9.689 -2.325 -0.2353" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_184" type="sphere" size="0.355" pos="9.788 -1.833 -0.3273" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_185" type="sphere" size="0.258" pos="9.512 -1.225 -0.2114" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_186" type="sphere" size="0.245" pos="9.421 -0.512 -0.1919" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_187" type="sphere" size="0.354" pos="9.734 -0.243 -0.3232" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_188" type="sphere" size="0.350" pos="9.699 0.533 -0.3233" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_189" type="sphere" size="0.366" pos="9.588 0.883 -0.3163" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_190" type="sphere" size="0.378" pos="9.532 1.367 -0.3187" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_191" type="sphere" size="0.377" pos="9.519 2.171 -0.3528" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_192" type="sphere" size="0.324" pos="9.706 2.483 -0.2915" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_193" type="sphere" size="0.259" pos="9.544 3.241 -0.2147" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_194" type="sphere" size="0.251" pos="9.642 3.513 -0.2257" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_195" type="sphere" size="0.264" pos="10.094 -4.188 -0.2070" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_196" type="sphere" size="0.283" pos="10.062 -3.498 -0.2254" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_197" type="sphere" size="0.285" pos="10.123 -2.978 -0.2262" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_198" type="sphere" size="0.287" pos="9.990 -2.289 -0.2376" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_199" type="sphere" size="0.391" pos="10.039 -1.835 -0.3531" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_200" type="sphere" size="0.340" pos="10.288 -1.203 -0.3110" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_201" type="sphere" size="0.279" pos="10.250 -0.863 -0.2431" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_202" type="sphere" size="0.303" pos="10.177 -0.091 -0.2748" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_203" type="sphere" size="0.280" pos="10.339 0.214 -0.2447" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_204" type="sphere" size="0.372" pos="10.114 1.092 -0.3343" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_205" type="sphere" size="0.362" pos="10.179 1.471 -0.3315" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_206" type="sphere" size="0.245" pos="10.206 1.939 -0.2190" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_207" type="sphere" size="0.374" pos="10.307 2.563 -0.3214" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_208" type="sphere" size="0.354" pos="10.045 2.970 -0.3258" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_209" type="sphere" size="0.353" pos="9.963 3.725 -0.3243" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_210" type="sphere" size="0.301" pos="10.692 -3.981 -0.2683" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_211" type="sphere" size="0.350" pos="10.525 -3.331 -0.2941" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_212" type="sphere" size="0.336" pos="10.698 -2.768 -0.3147" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_213" type="sphere" size="0.224" pos="10.803 -2.417 -0.1696" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_214" type="sphere" size="0.266" pos="10.751 -1.877 -0.2207" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_215" type="sphere" size="0.255" pos="10.588 -1.201 -0.2151" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_216" type="sphere" size="0.343" pos="10.849 -0.553 -0.3002" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_217" type="sphere" size="0.352" pos="10.681 -0.034 -0.2989" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_218" type="sphere" size="0.293" pos="10.601 0.217 -0.2464" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_219" type="sphere" size="0.287" pos="10.852 1.089 -0.2456" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_220" type="sphere" size="0.366" pos="10.782 1.581 -0.3179" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_221" type="sphere" size="0.373" pos="10.730 2.056 -0.3322" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_222" type="sphere" size="0.238" pos="10.649 2.732 -0.1976" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_223" type="sphere" size="0.367" pos="10.680 3.070 -0.3258" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_224" type="sphere" size="0.353" pos="10.577 3.690 -0.3096" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_225" type="sphere" size="0.281" pos="11.420 -3.981 -0.2236" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_226" type="sphere" size="0.253" pos="11.352 -3.348 -0.2107" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_227" type="sphere" size="0.332" pos="11.206 -2.981 -0.2736" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_228" type="sphere" size="0.319" pos="11.407 -2.428 -0.2816" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_229" type="sphere" size="0.229" pos="11.194 -1.817 -0.1844" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_230" type="sphere" size="0.326" pos="11.188 -1.442 -0.2863" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_231" type="sphere" size="0.365" pos="11.093 -0.799 -0.3128" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_232" type="sphere" size="0.343" pos="11.207 -0.029 -0.3108" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_233" type="sphere" size="0.226" pos="11.268 0.377 -0.1796" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_234" type="sphere" size="0.343" pos="11.120 0.871 -0.2951" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_235" type="sphere" size="0.242" pos="11.320 1.603 -0.2177" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_236" type="sphere" size="0.309" pos="11.387 1.995 -0.2654" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_237" type="sphere" size="0.245" pos="11.299 2.437 -0.1937" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_238" type="sphere" size="0.337" pos="11.320 3.112 -0.2966" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_239" type="sphere" size="0.312" pos="11.200 3.525 -0.2532" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_240" type="sphere" size="0.319" pos="11.893 -3.988 -0.2659" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_241" type="sphere" size="0.362" pos="11.655 -3.395 -0.3346" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_242" type="sphere" size="0.262" pos="11.870 -2.731 -0.2163" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_243" type="sphere" size="0.282" pos="11.822 -2.245 -0.2327" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_244" type="sphere" size="0.286" pos="11.860 -1.632 -0.2380" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_245" type="sphere" size="0.242" pos="11.958 -1.124 -0.1876" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_246" type="sphere" size="0.236" pos="11.719 -0.588 -0.2047" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_247" type="sphere" size="0.282" pos="11.871 -0.035 -0.2359" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_248" type="sphere" size="0.368" pos="11.823 0.216 -0.3250" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_249" type="sphere" size="0.288" pos="11.638 0.905 -0.2604" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_250" type="sphere" size="0.297" pos="11.613 1.626 -0.2569" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_251" type="sphere" size="0.269" pos="11.839 2.185 -0.2366" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_252" type="sphere" size="0.231" pos="11.627 2.510 -0.2074" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_253" type="sphere" size="0.378" pos="11.820 3.028 -0.3541" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_254" type="sphere" size="0.336" pos="11.665 3.544 -0.2772" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_255" type="sphere" size="0.365" pos="12.437 -3.976 -0.3417" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_256" type="sphere" size="0.243" pos="12.318 -3.491 -0.2167" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_257" type="sphere" size="0.327" pos="12.359 -2.874 -0.2858" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_258" type="sphere" size="0.267" pos="12.495 -2.348 -0.2313" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_259" type="sphere" size="0.298" pos="12.276 -1.777 -0.2461" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_260" type="sphere" size="0.280" pos="12.173 -1.370 -0.2555" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_261" type="sphere" size="0.300" pos="12.421 -0.665 -0.2535" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_262" type="sphere" size="0.308" pos="12.200 -0.228 -0.2666" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_263" type="sphere" size="0.366" pos="12.251 0.525 -0.3281" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_264" type="sphere" size="0.353" pos="12.260 1.120 -0.3279" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_265" type="sphere" size="0.283" pos="12.165 1.398 -0.2279" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_266" type="sphere" size="0.291" pos="12.517 2.215 -0.2383" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_267" type="sphere" size="0.367" pos="12.488 2.583 -0.3412" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_268" type="sphere" size="0.311" pos="12.472 3.010 -0.2564" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_269" type="sphere" size="0.367" pos="12.444 3.611 -0.3371" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_270" type="sphere" size="0.368" pos="12.939 -4.136 -0.3330" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_271" type="sphere" size="0.363" pos="12.888 -3.513 -0.3282" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_272" type="sphere" size="0.351" pos="12.882 -2.727 -0.3179" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_273" type="sphere" size="0.246" pos="12.817 -2.247 -0.2241" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_274" type="sphere" size="0.305" pos="12.807 -1.658 -0.2717" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_275" type="sphere" size="0.248" pos="12.749 -1.224 -0.2230" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_276" type="sphere" size="0.325" pos="13.016 -0.799 -0.3017" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_277" type="sphere" size="0.291" pos="12.764 -0.322 -0.2373" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_278" type="sphere" size="0.238" pos="13.041 0.494 -0.2094" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_279" type="sphere" size="0.364" pos="12.773 0.948 -0.3288" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_280" type="sphere" size="0.351" pos="12.888 1.521 -0.3147" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_281" type="sphere" size="0.291" pos="12.973 2.122 -0.2399" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_282" type="sphere" size="0.340" pos="12.753 2.722 -0.3057" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_283" type="sphere" size="0.226" pos="13.088 3.228 -0.1699" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_284" type="sphere" size="0.385" pos="12.940 3.545 -0.3303" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_285" type="sphere" size="0.339" pos="13.271 -4.141 -0.2859" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_286" type="sphere" size="0.315" pos="13.635 -3.351 -0.2704" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_287" type="sphere" size="0.242" pos="13.261 -2.791 -0.2059" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_288" type="sphere" size="0.227" pos="13.468 -2.400 -0.1822" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_289" type="sphere" size="0.238" pos="13.321 -1.785 -0.1930" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_290" type="sphere" size="0.312" pos="13.503 -1.119 -0.2794" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_291" type="sphere" size="0.386" pos="13.606 -0.622 -0.3573" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_292" type="sphere" size="0.357" pos="13.389 -0.025 -0.3180" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_293" type="sphere" size="0.278" pos="13.612 0.555 -0.2259" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_294" type="sphere" size="0.333" pos="13.609 0.817 -0.3014" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_295" type="sphere" size="0.286" pos="13.546 1.327 -0.2545" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_296" type="sphere" size="0.280" pos="13.584 1.858 -0.2245" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_297" type="sphere" size="0.316" pos="13.495 2.768 -0.2922" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_298" type="sphere" size="0.265" pos="13.343 3.228 -0.2125" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_299" type="sphere" size="0.246" pos="13.589 3.576 -0.2063" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_300" type="sphere" size="0.277" pos="13.926 -4.048 -0.2291" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_301" type="sphere" size="0.273" pos="14.011 -3.392 -0.2217" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_302" type="sphere" size="0.371" pos="13.829 -3.001 -0.3292" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_303" type="sphere" size="0.308" pos="14.061 -2.309 -0.2854" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_304" type="sphere" size="0.251" pos="13.935 -1.859 -0.1930" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_305" type="sphere" size="0.269" pos="13.842 -1.325 -0.2232" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_306" type="sphere" size="0.364" pos="14.079 -0.625 -0.3261" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_307" type="sphere" size="0.236" pos="13.932 -0.103 -0.1940" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_308" type="sphere" size="0.356" pos="13.941 0.424 -0.2966" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_309" type="sphere" size="0.231" pos="13.993 0.833 -0.1996" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_310" type="sphere" size="0.313" pos="14.031 1.471 -0.2666" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_311" type="sphere" size="0.389" pos="13.968 1.993 -0.3666" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_312" type="sphere" size="0.247" pos="13.836 2.417 -0.2175" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_313" type="sphere" size="0.226" pos="14.113 3.016 -0.1920" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_314" type="sphere" size="0.386" pos="14.166 3.631 -0.3317" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_315" type="sphere" size="0.355" pos="14.638 -4.092 -0.3153" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_316" type="sphere" size="0.334" pos="14.626 -3.324 -0.2922" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_317" type="sphere" size="0.224" pos="14.497 -3.019 -0.1763" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_318" type="sphere" size="0.324" pos="14.659 -2.540 -0.2788" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_319" type="sphere" size="0.314" pos="14.398 -1.765 -0.2635" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_320" type="sphere" size="0.380" pos="14.617 -1.170 -0.3506" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_321" type="sphere" size="0.391" pos="14.484 -0.668 -0.3664" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_322" type="sphere" size="0.229" pos="14.609 -0.165 -0.1855" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_323" type="sphere" size="0.248" pos="14.450 0.583 -0.2236" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_324" type="sphere" size="0.369" pos="14.578 1.055 -0.3144" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_325" type="sphere" size="0.361" pos="14.650 1.441 -0.3169" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_326" type="sphere" size="0.276" pos="14.411 1.889 -0.2373" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_327" type="sphere" size="0.372" pos="14.359 2.606 -0.3368" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_328" type="sphere" size="0.274" pos="14.486 3.213 -0.2312" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_329" type="sphere" size="0.239" pos="14.538 3.649 -0.2085" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_330" type="sphere" size="0.249" pos="14.928 -4.107 -0.2251" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_331" type="sphere" size="0.225" pos="14.956 -3.499 -0.1945" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_332" type="sphere" size="0.231" pos="14.920 -2.711 -0.2003" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_333" type="sphere" size="0.347" pos="15.149 -2.330 -0.3110" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_334" type="sphere" size="0.310" pos="15.268 -1.840 -0.2747" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_335" type="sphere" size="0.338" pos="14.998 -1.376 -0.3016" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_336" type="sphere" size="0.280" pos="14.913 -0.839 -0.2273" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_337" type="sphere" size="0.229" pos="15.123 -0.321 -0.1862" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_338" type="sphere" size="0.245" pos="14.987 0.380 -0.2036" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_339" type="sphere" size="0.286" pos="15.084 1.058 -0.2375" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_340" type="sphere" size="0.248" pos="15.099 1.615 -0.2163" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_341" type="sphere" size="0.304" pos="15.281 2.194 -0.2491" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_342" type="sphere" size="0.386" pos="14.921 2.694 -0.3343" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_343" type="sphere" size="0.336" pos="14.921 3.270 -0.3019" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_344" type="sphere" size="0.230" pos="15.254 3.604 -0.1706" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_345" type="sphere" size="0.380" pos="15.502 -4.007 -0.3306" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_346" type="sphere" size="0.292" pos="15.784 -3.269 -0.2540" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_347" type="sphere" size="0.323" pos="15.684 -2.826 -0.2672" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_348" type="sphere" size="0.392" pos="15.806 -2.382 -0.3406" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_349" type="sphere" size="0.374" pos="15.488 -1.720 -0.3181" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_350" type="sphere" size="0.309" pos="15.794 -1.335 -0.2725" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_351" type="sphere" size="0.352" pos="15.831 -0.790 -0.3049" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_352" type="sphere" size="0.385" pos="15.514 -0.007 -0.3440" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_353" type="sphere" size="0.364" pos="15.800 0.572 -0.3361" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_354" type="sphere" size="0.286" pos="15.790 1.122 -0.2396" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_355" type="sphere" size="0.345" pos="15.683 1.368 -0.2855" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_356" type="sphere" size="0.280" pos="15.588 2.211 -0.2312" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_357" type="sphere" size="0.229" pos="15.815 2.532 -0.1955" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_358" type="sphere" size="0.334" pos="15.727 2.999 -0.3113" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_359" type="sphere" size="0.262" pos="15.830 3.532 -0.2118" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_360" type="sphere" size="0.388" pos="16.339 -4.188 -0.3593" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_361" type="sphere" size="0.293" pos="16.229 -3.592 -0.2715" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_362" type="sphere" size="0.250" pos="16.175 -2.887 -0.2023" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_363" type="sphere" size="0.295" pos="16.130 -2.522 -0.2353" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_364" type="sphere" size="0.257" pos="16.269 -1.883 -0.2300" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_365" type="sphere" size="0.239" pos="16.013 -1.178 -0.1798" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_366" type="sphere" size="0.383" pos="16.071 -0.584 -0.3374" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_367" type="sphere" size="0.359" pos="16.148 -0.178 -0.3270" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_368" type="sphere" size="0.377" pos="16.080 0.354 -0.3307" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_369" type="sphere" size="0.357" pos="16.320 0.790 -0.3022" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_370" type="sphere" size="0.233" pos="16.189 1.521 -0.1950" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_371" type="sphere" size="0.240" pos="16.131 2.209 -0.1961" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_372" type="sphere" size="0.322" pos="16.220 2.646 -0.2691" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_373" type="sphere" size="0.346" pos="16.085 3.331 -0.3133" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_374" type="sphere" size="0.289" pos="16.272 3.863 -0.2383" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_375" type="sphere" size="0.233" pos="16.576 -3.940 -0.2113" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_376" type="sphere" size="0.236" pos="16.566 -3.422 -0.1841" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_377" type="sphere" size="0.333" pos="16.680 -2.947 -0.2765" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_378" type="sphere" size="0.337" pos="16.713 -2.188 -0.2891" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_379" type="sphere" size="0.387" pos="16.832 -1.784 -0.3481" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_380" type="sphere" size="0.256" pos="16.778 -1.286 -0.2317" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_381" type="sphere" size="0.237" pos="16.936 -0.522 -0.2160" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_382" type="sphere" size="0.259" pos="16.819 -0.259 -0.2124" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_383" type="sphere" size="0.354" pos="16.710 0.333 -0.3236" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_384" type="sphere" size="0.374" pos="16.674 1.110 -0.3460" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_385" type="sphere" size="0.232" pos="16.617 1.421 -0.1726" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_386" type="sphere" size="0.385" pos="16.880 1.921 -0.3437" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_387" type="sphere" size="0.334" pos="16.603 2.553 -0.2928" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_388" type="sphere" size="0.225" pos="16.687 3.053 -0.1690" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_389" type="sphere" size="0.347" pos="16.935 3.565 -0.3169" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_390" type="sphere" size="0.261" pos="17.397 -3.995 -0.2396" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_391" type="sphere" size="0.353" pos="17.188 -3.299 -0.3140" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_392" type="sphere" size="0.338" pos="17.456 -2.941 -0.2813" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_393" type="sphere" size="0.278" pos="17.340 -2.369 -0.2402" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_394" type="sphere" size="0.268" pos="17.215 -1.806 -0.2312" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_395" type="sphere" size="0.280" pos="17.136 -1.068 -0.2371" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_396" type="sphere" size="0.252" pos="17.431 -0.705 -0.1981" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_397" type="sphere" size="0.352" pos="17.164 -0.252 -0.2979" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_398" type="sphere" size="0.289" pos="17.234 0.567 -0.2346" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_399" type="sphere" size="0.257" pos="17.338 1.137 -0.2087" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_400" type="sphere" size="0.303" pos="17.338 1.651 -0.2608" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_401" type="sphere" size="0.225" pos="17.394 2.032 -0.1795" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_402" type="sphere" size="0.361" pos="17.401 2.777 -0.3072" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_403" type="sphere" size="0.243" pos="17.290 3.241 -0.2030" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_404" type="sphere" size="0.303" pos="17.120 3.642 -0.2494" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_405" type="sphere" size="0.266" pos="17.700 -4.180 -0.2241" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_406" type="sphere" size="0.248" pos="17.903 -3.529 -0.2095" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_407" type="sphere" size="0.241" pos="17.814 -2.874 -0.1995" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_408" type="sphere" size="0.243" pos="17.989 -2.268 -0.2157" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_409" type="sphere" size="0.262" pos="17.724 -1.835 -0.2319" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_410" type="sphere" size="0.378" pos="17.899 -1.397 -0.3483" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_411" type="sphere" size="0.355" pos="17.703 -0.807 -0.2988" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_412" type="sphere" size="0.324" pos="17.830 0.031 -0.2900" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_413" type="sphere" size="0.345" pos="17.736 0.384 -0.3145" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_414" type="sphere" size="0.353" pos="17.728 1.099 -0.2971" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_415" type="sphere" size="0.377" pos="17.999 1.424 -0.3536" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_416" type="sphere" size="0.278" pos="17.880 1.874 -0.2268" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_417" type="sphere" size="0.377" pos="18.024 2.787 -0.3320" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_418" type="sphere" size="0.318" pos="17.795 3.063 -0.2684" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_419" type="sphere" size="0.276" pos="17.667 3.642 -0.2546" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_420" type="sphere" size="0.229" pos="18.388 -4.053 -0.1875" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_421" type="sphere" size="0.326" pos="18.573 -3.561 -0.3015" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_422" type="sphere" size="0.250" pos="18.466 -2.969 -0.1933" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_423" type="sphere" size="0.318" pos="18.274 -2.218 -0.2795" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_424" type="sphere" size="0.262" pos="18.503 -1.809 -0.2059" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_425" type="sphere" size="0.327" pos="18.396 -1.377 -0.2968" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_426" type="sphere" size="0.299" pos="18.439 -0.746 -0.2780" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_427" type="sphere" size="0.373" pos="18.311 0.041 -0.3292" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_428" type="sphere" size="0.384" pos="18.474 0.243 -0.3434" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_429" type="sphere" size="0.355" pos="18.412 0.812 -0.3040" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_430" type="sphere" size="0.296" pos="18.490 1.562 -0.2421" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_431" type="sphere" size="0.387" pos="18.339 2.202 -0.3625" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_432" type="sphere" size="0.245" pos="18.276 2.536 -0.1927" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_433" type="sphere" size="0.366" pos="18.351 3.207 -0.3321" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_434" type="sphere" size="0.242" pos="18.321 3.735 -0.2077" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_435" type="sphere" size="0.282" pos="18.865 -3.878 -0.2487" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_436" type="sphere" size="0.243" pos="19.100 -3.290 -0.1992" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_437" type="sphere" size="0.380" pos="18.857 -2.788 -0.3441" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_438" type="sphere" size="0.271" pos="18.903 -2.162 -0.2243" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_439" type="sphere" size="0.274" pos="18.968 -1.684 -0.2429" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_440" type="sphere" size="0.333" pos="18.918 -1.303 -0.2751" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_441" type="sphere" size="0.339" pos="18.985 -0.528 -0.3026" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_442" type="sphere" size="0.304" pos="18.822 -0.021 -0.2705" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_443" type="sphere" size="0.338" pos="18.768 0.264 -0.2848" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_444" type="sphere" size="0.383" pos="18.759 1.051 -0.3378" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_445" type="sphere" size="0.294" pos="19.116 1.470 -0.2691" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_446" type="sphere" size="0.279" pos="18.910 2.050 -0.2481" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_447" type="sphere" size="0.338" pos="18.782 2.697 -0.3065" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_448" type="sphere" size="0.244" pos="18.864 3.281 -0.2140" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_449" type="sphere" size="0.320" pos="19.058 3.595 -0.2921" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_450" type="sphere" size="0.296" pos="19.332 -3.977 -0.2743" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_451" type="sphere" size="0.323" pos="19.467 -3.610 -0.2984" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_452" type="sphere" size="0.268" pos="19.309 -2.811 -0.2328" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_453" type="sphere" size="0.227" pos="19.674 -2.534 -0.1815" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_454" type="sphere" size="0.356" pos="19.455 -1.872 -0.3314" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_455" type="sphere" size="0.243" pos="19.528 -1.413 -0.1835" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_456" type="sphere" size="0.307" pos="19.497 -0.881 -0.2698" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_457" type="sphere" size="0.255" pos="19.637 -0.082 -0.2202" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_458" type="sphere" size="0.254" pos="19.325 0.334 -0.2301" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_459" type="sphere" size="0.225" pos="19.558 0.835 -0.1896" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_460" type="sphere" size="0.339" pos="19.659 1.631 -0.3143" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_461" type="sphere" size="0.254" pos="19.497 2.174 -0.2263" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_462" type="sphere" size="0.252" pos="19.675 2.488 -0.2141" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_463" type="sphere" size="0.313" pos="19.433 3.085 -0.2682" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cdome_464" type="sphere" size="0.274" pos="19.676 3.819 -0.2239" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_0" type="box" size="0.203 0.165 0.0337" pos="21.935 -4.088 0.0337" euler="0 0 35.4" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_1" type="box" size="0.392 0.253 0.0212" pos="21.877 -0.436 0.0212" euler="0 0 99.1" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_2" type="box" size="0.292 0.135 0.0497" pos="21.962 0.573 0.0497" euler="0 0 153.3" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_3" type="box" size="0.274 0.274 0.0319" pos="21.998 1.293 0.0319" euler="0 0 147.6" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_4" type="box" size="0.265 0.193 0.0292" pos="21.838 2.342 0.0292" euler="0 0 5.6" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_5" type="box" size="0.191 0.134 0.0300" pos="21.867 3.383 0.0300" euler="0 0 32.5" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_6" type="box" size="0.360 0.441 0.0449" pos="22.692 -3.762 0.0449" euler="0 0 135.6" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_7" type="box" size="0.111 0.176 0.0330" pos="22.690 -1.934 0.0330" euler="0 0 128.7" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_8" type="box" size="0.204 0.261 0.0497" pos="22.786 -1.451 0.0497" euler="0 0 98.2" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_9" type="box" size="0.440 0.144 0.0447" pos="23.019 -0.265 0.0447" euler="0 0 154.8" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_10" type="box" size="0.342 0.437 0.0217" pos="22.756 0.520 0.0217" euler="0 0 118.6" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_11" type="box" size="0.336 0.256 0.0415" pos="22.663 1.498 0.0415" euler="0 0 1.6" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_12" type="box" size="0.137 0.320 0.0399" pos="23.722 -4.152 0.0399" euler="0 0 103.0" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_13" type="box" size="0.321 0.331 0.0247" pos="23.672 -2.417 0.0247" euler="0 0 18.4" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_14" type="box" size="0.155 0.263 0.0305" pos="23.912 -0.476 0.0305" euler="0 0 163.2" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_15" type="box" size="0.290 0.352 0.0412" pos="23.623 0.403 0.0412" euler="0 0 8.1" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_16" type="box" size="0.297 0.290 0.0371" pos="23.755 1.281 0.0371" euler="0 0 101.9" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_17" type="box" size="0.362 0.434 0.0237" pos="23.952 2.151 0.0237" euler="0 0 9.7" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_18" type="box" size="0.439 0.297 0.0210" pos="23.704 3.458 0.0210" euler="0 0 14.7" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_19" type="box" size="0.198 0.127 0.0475" pos="24.914 -4.072 0.0475" euler="0 0 112.4" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_20" type="box" size="0.209 0.124 0.0279" pos="24.614 -3.280 0.0279" euler="0 0 90.9" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_21" type="box" size="0.243 0.420 0.0474" pos="24.961 0.282 0.0474" euler="0 0 15.1" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_22" type="box" size="0.280 0.116 0.0424" pos="25.481 -3.812 0.0424" euler="0 0 17.6" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_23" type="box" size="0.287 0.216 0.0282" pos="25.437 -3.180 0.0282" euler="0 0 55.5" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_24" type="box" size="0.232 0.114 0.0372" pos="25.588 -2.320 0.0372" euler="0 0 38.9" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_25" type="box" size="0.401 0.422 0.0394" pos="25.548 -0.651 0.0394" euler="0 0 87.2" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_26" type="box" size="0.218 0.157 0.0395" pos="25.418 0.531 0.0395" euler="0 0 84.7" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_27" type="box" size="0.157 0.322 0.0498" pos="25.556 1.534 0.0498" euler="0 0 35.9" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_28" type="box" size="0.411 0.405 0.0308" pos="25.381 2.215 0.0308" euler="0 0 68.9" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_29" type="box" size="0.323 0.277 0.0423" pos="25.852 2.937 0.0423" euler="0 0 2.9" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_30" type="box" size="0.192 0.411 0.0329" pos="26.535 -4.199 0.0329" euler="0 0 61.8" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_31" type="box" size="0.145 0.147 0.0452" pos="26.346 -2.948 0.0452" euler="0 0 118.2" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_32" type="box" size="0.233 0.403 0.0209" pos="26.233 -2.210 0.0209" euler="0 0 24.2" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_33" type="box" size="0.180 0.349 0.0331" pos="26.475 -1.070 0.0331" euler="0 0 153.3" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_34" type="box" size="0.238 0.320 0.0482" pos="26.511 0.349 0.0482" euler="0 0 31.6" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_35" type="box" size="0.138 0.297 0.0499" pos="26.390 2.495 0.0499" euler="0 0 33.0" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_36" type="box" size="0.355 0.255 0.0227" pos="26.492 3.171 0.0227" euler="0 0 14.9" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_37" type="box" size="0.346 0.446 0.0380" pos="27.368 -2.985 0.0380" euler="0 0 100.4" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_38" type="box" size="0.442 0.291 0.0211" pos="27.487 -1.518 0.0211" euler="0 0 9.3" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_39" type="box" size="0.332 0.387 0.0321" pos="27.339 -0.141 0.0321" euler="0 0 153.7" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_40" type="box" size="0.181 0.348 0.0401" pos="27.146 0.254 0.0401" euler="0 0 84.5" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_41" type="box" size="0.341 0.261 0.0229" pos="27.490 1.156 0.0229" euler="0 0 115.9" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_42" type="box" size="0.416 0.431 0.0405" pos="27.441 2.534 0.0405" euler="0 0 68.9" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_43" type="box" size="0.259 0.397 0.0493" pos="27.635 3.348 0.0493" euler="0 0 30.2" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_44" type="box" size="0.305 0.241 0.0331" pos="28.327 -3.322 0.0331" euler="0 0 160.7" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_45" type="box" size="0.325 0.383 0.0251" pos="28.293 -1.047 0.0251" euler="0 0 52.3" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_46" type="box" size="0.293 0.347 0.0312" pos="28.048 -0.163 0.0312" euler="0 0 115.8" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_47" type="box" size="0.310 0.157 0.0411" pos="28.455 0.593 0.0411" euler="0 0 179.1" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_48" type="box" size="0.131 0.295 0.0257" pos="28.257 1.541 0.0257" euler="0 0 38.0" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_49" type="box" size="0.208 0.169 0.0228" pos="28.258 3.124 0.0228" euler="0 0 98.1" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_50" type="box" size="0.249 0.214 0.0322" pos="29.216 -4.264 0.0322" euler="0 0 136.7" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_51" type="box" size="0.308 0.394 0.0268" pos="28.996 -3.100 0.0268" euler="0 0 133.8" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_52" type="box" size="0.229 0.340 0.0332" pos="28.957 -2.123 0.0332" euler="0 0 21.9" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_53" type="box" size="0.423 0.150 0.0308" pos="29.149 -1.466 0.0308" euler="0 0 153.0" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_54" type="box" size="0.230 0.286 0.0429" pos="29.018 1.577 0.0429" euler="0 0 64.2" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_55" type="box" size="0.104 0.396 0.0358" pos="29.096 3.411 0.0358" euler="0 0 40.0" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_56" type="box" size="0.119 0.300 0.0403" pos="30.136 -3.733 0.0403" euler="0 0 138.6" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_57" type="box" size="0.322 0.352 0.0289" pos="30.343 -2.099 0.0289" euler="0 0 73.4" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_58" type="box" size="0.185 0.273 0.0495" pos="30.084 -0.475 0.0495" euler="0 0 82.7" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_59" type="box" size="0.256 0.450 0.0212" pos="30.159 2.271 0.0212" euler="0 0 120.1" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_60" type="box" size="0.385 0.227 0.0385" pos="30.893 -4.024 0.0385" euler="0 0 81.1" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_61" type="box" size="0.283 0.170 0.0213" pos="30.967 -2.171 0.0213" euler="0 0 40.1" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_62" type="box" size="0.397 0.303 0.0460" pos="30.964 -0.635 0.0460" euler="0 0 23.6" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_63" type="box" size="0.284 0.211 0.0463" pos="31.035 1.342 0.0463" euler="0 0 14.4" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_64" type="box" size="0.264 0.148 0.0224" pos="31.260 2.412 0.0224" euler="0 0 48.1" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_65" type="box" size="0.129 0.337 0.0470" pos="32.084 -2.882 0.0470" euler="0 0 49.7" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_66" type="box" size="0.225 0.429 0.0317" pos="32.101 -2.105 0.0317" euler="0 0 154.6" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_67" type="box" size="0.423 0.132 0.0330" pos="32.120 -1.418 0.0330" euler="0 0 65.3" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_68" type="box" size="0.163 0.408 0.0326" pos="31.977 0.710 0.0326" euler="0 0 168.0" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_69" type="box" size="0.392 0.354 0.0499" pos="32.117 1.580 0.0499" euler="0 0 12.3" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_70" type="box" size="0.127 0.205 0.0344" pos="31.834 2.446 0.0344" euler="0 0 71.3" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_71" type="box" size="0.417 0.150 0.0249" pos="32.810 -4.054 0.0249" euler="0 0 109.5" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_72" type="box" size="0.424 0.185 0.0384" pos="32.813 -2.986 0.0384" euler="0 0 170.5" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_73" type="box" size="0.129 0.112 0.0249" pos="32.772 -2.282 0.0249" euler="0 0 8.3" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_74" type="box" size="0.147 0.352 0.0346" pos="32.942 -0.301 0.0346" euler="0 0 55.0" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_75" type="box" size="0.317 0.312 0.0445" pos="32.644 1.451 0.0445" euler="0 0 150.4" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_76" type="box" size="0.332 0.390 0.0223" pos="33.679 -3.217 0.0223" euler="0 0 51.6" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_77" type="box" size="0.337 0.288 0.0456" pos="33.563 -2.106 0.0456" euler="0 0 149.1" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_78" type="box" size="0.103 0.343 0.0308" pos="33.657 2.507 0.0308" euler="0 0 155.2" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_79" type="box" size="0.315 0.434 0.0436" pos="34.760 -3.133 0.0436" euler="0 0 25.8" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_80" type="box" size="0.425 0.115 0.0209" pos="34.536 -1.987 0.0209" euler="0 0 155.3" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_81" type="box" size="0.228 0.217 0.0399" pos="34.749 -1.494 0.0399" euler="0 0 116.4" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_82" type="box" size="0.151 0.185 0.0271" pos="34.819 -0.336 0.0271" euler="0 0 166.2" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_83" type="box" size="0.228 0.408 0.0228" pos="34.802 1.377 0.0228" euler="0 0 5.1" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_84" type="box" size="0.357 0.145 0.0227" pos="34.606 3.278 0.0227" euler="0 0 170.1" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_85" type="box" size="0.386 0.120 0.0241" pos="35.277 -4.176 0.0241" euler="0 0 7.6" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_86" type="box" size="0.425 0.287 0.0274" pos="35.758 0.731 0.0274" euler="0 0 126.7" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_87" type="box" size="0.124 0.117 0.0361" pos="35.354 2.220 0.0361" euler="0 0 96.2" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_88" type="box" size="0.425 0.181 0.0340" pos="35.745 3.274 0.0340" euler="0 0 14.7" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_89" type="box" size="0.134 0.209 0.0351" pos="36.211 -4.014 0.0351" euler="0 0 7.0" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_90" type="box" size="0.307 0.402 0.0297" pos="36.326 -3.220 0.0297" euler="0 0 41.1" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_91" type="box" size="0.252 0.383 0.0488" pos="36.379 -2.218 0.0488" euler="0 0 27.0" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_92" type="box" size="0.431 0.230 0.0259" pos="36.423 0.342 0.0259" euler="0 0 22.5" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_93" type="box" size="0.293 0.367 0.0327" pos="37.535 -4.029 0.0327" euler="0 0 61.4" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_94" type="box" size="0.394 0.166 0.0331" pos="37.558 -3.330 0.0331" euler="0 0 58.0" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_95" type="box" size="0.268 0.292 0.0332" pos="37.241 -2.451 0.0332" euler="0 0 123.3" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_96" type="box" size="0.275 0.404 0.0206" pos="37.250 -1.077 0.0206" euler="0 0 15.2" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_97" type="box" size="0.411 0.353 0.0331" pos="37.333 2.364 0.0331" euler="0 0 63.3" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_98" type="box" size="0.358 0.449 0.0456" pos="38.208 -3.929 0.0456" euler="0 0 61.4" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_99" type="box" size="0.265 0.198 0.0362" pos="38.319 -3.008 0.0362" euler="0 0 110.8" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_100" type="box" size="0.163 0.329 0.0414" pos="38.360 -1.132 0.0414" euler="0 0 23.8" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_101" type="box" size="0.271 0.420 0.0477" pos="38.121 -0.276 0.0477" euler="0 0 155.7" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_102" type="box" size="0.235 0.124 0.0437" pos="38.016 2.420 0.0437" euler="0 0 50.5" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_103" type="box" size="0.312 0.156 0.0246" pos="38.116 3.340 0.0246" euler="0 0 103.0" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_104" type="box" size="0.223 0.242 0.0447" pos="39.205 -3.769 0.0447" euler="0 0 49.1" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_105" type="box" size="0.287 0.395 0.0375" pos="39.171 -3.209 0.0375" euler="0 0 85.8" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_106" type="box" size="0.141 0.373 0.0402" pos="39.158 -0.455 0.0402" euler="0 0 93.9" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_107" type="box" size="0.387 0.186 0.0253" pos="39.200 0.390 0.0253" euler="0 0 108.4" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_108" type="box" size="0.150 0.267 0.0248" pos="38.910 1.612 0.0248" euler="0 0 61.8" material="stair" contype="1" conaffinity="1"/>
+    <geom name="cblock_109" type="box" size="0.210 0.190 0.0200" pos="38.958 2.213 0.0200" euler="0 0 71.3" material="stair" contype="1" conaffinity="1"/>
+    <geom name="ccurb_0" type="box" size="1.250 4.000 0.0300" pos="43.250 0 0.0300" material="stair" contype="1" conaffinity="1"/>
+    <geom name="ccurb_1" type="box" size="1.250 4.000 0.0400" pos="49.250 0 0.0400" material="stair" contype="1" conaffinity="1"/>
+    <geom name="ccurb_2" type="box" size="1.250 4.000 0.0500" pos="55.250 0 0.0500" material="stair" contype="1" conaffinity="1"/>
+  </worldbody>
+</mujoco>

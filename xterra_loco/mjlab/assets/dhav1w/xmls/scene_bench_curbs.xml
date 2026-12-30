@@ -1,0 +1,45 @@
+<mujoco model="scene_bench_curbs">
+  <include file="dhav1w.xml"/>
+  <statistic center="0 0 0.2" extent="1.2"/>
+  <visual>
+    <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3" specular="0 0 0"/>
+    <rgba haze="0.15 0.25 0.35 1"/>
+    <global azimuth="120" elevation="-20"/>
+  </visual>
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="3072"/>
+    <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3"
+             markrgb="0.8 0.8 0.8" width="300" height="300"/>
+    <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0.2"/>
+    <material name="stair" rgba="0.45 0.45 0.5 1"/>
+  </asset>
+  <worldbody>
+    <light pos="0 0 3.5" dir="0 0 -1" directional="true"/>
+    <geom name="floor" type="plane" size="0 0 0.05" material="groundplane" contype="1" conaffinity="1"/>
+    <geom name="curb_0" type="box" size="1.250 4.000 0.0200" pos="6.250 0 0.0200" material="stair" contype="1" conaffinity="1"/>
+    <geom name="curb_1" type="box" size="1.250 4.000 0.0300" pos="12.250 0 0.0300" material="stair" contype="1" conaffinity="1"/>
+    <geom name="curb_2" type="box" size="1.250 4.000 0.0400" pos="18.250 0 0.0400" material="stair" contype="1" conaffinity="1"/>
+    <geom name="curb_3" type="box" size="1.250 4.000 0.0500" pos="24.250 0 0.0500" material="stair" contype="1" conaffinity="1"/>
+    <geom name="curb_4" type="box" size="1.250 4.000 0.0600" pos="30.250 0 0.0600" material="stair" contype="1" conaffinity="1"/>
+    <geom name="curb_5" type="box" size="1.250 4.000 0.0200" pos="36.250 0 0.0200" material="stair" contype="1" conaffinity="1"/>
+    <geom name="curb_6" type="box" size="1.250 4.000 0.0300" pos="42.250 0 0.0300" material="stair" contype="1" conaffinity="1"/>
+    <geom name="curb_7" type="box" size="1.250 4.000 0.0400" pos="48.250 0 0.0400" material="stair" contype="1" conaffinity="1"/>
+    <geom name="curb_8" type="box" size="1.250 4.000 0.0500" pos="54.250 0 0.0500" material="stair" contype="1" conaffinity="1"/>
+    <geom name="curb_9" type="box" size="1.250 4.000 0.0600" pos="60.250 0 0.0600" material="stair" contype="1" conaffinity="1"/>
+    <geom name="curb_10" type="box" size="1.250 4.000 0.0200" pos="66.250 0 0.0200" material="stair" contype="1" conaffinity="1"/>
+    <geom name="curb_11" type="box" size="1.250 4.000 0.0300" pos="72.250 0 0.0300" material="stair" contype="1" conaffinity="1"/>
+    <geom name="curb_12" type="box" size="1.250 4.000 0.0400" pos="78.250 0 0.0400" material="stair" contype="1" conaffinity="1"/>
+    <geom name="curb_13" type="box" size="1.250 4.000 0.0500" pos="84.250 0 0.0500" material="stair" contype="1" conaffinity="1"/>
+    <geom name="curb_14" type="box" size="1.250 4.000 0.0600" pos="90.250 0 0.0600" material="stair" contype="1" conaffinity="1"/>
+    <geom name="curb_15" type="box" size="1.250 4.000 0.0200" pos="96.250 0 0.0200" material="stair" contype="1" conaffinity="1"/>
+    <geom name="curb_16" type="box" size="1.250 4.000 0.0300" pos="102.250 0 0.0300" material="stair" contype="1" conaffinity="1"/>
+    <geom name="curb_17" type="box" size="1.250 4.000 0.0400" pos="108.250 0 0.0400" material="stair" contype="1" conaffinity="1"/>
+    <geom name="curb_18" type="box" size="1.250 4.000 0.0500" pos="114.250 0 0.0500" material="stair" contype="1" conaffinity="1"/>
+    <geom name="curb_19" type="box" size="1.250 4.000 0.0600" pos="120.250 0 0.0600" material="stair" contype="1" conaffinity="1"/>
+    <geom name="curb_20" type="box" size="1.250 4.000 0.0200" pos="126.250 0 0.0200" material="stair" contype="1" conaffinity="1"/>
+    <geom name="curb_21" type="box" size="1.250 4.000 0.0300" pos="132.250 0 0.0300" material="stair" contype="1" conaffinity="1"/>
+    <geom name="curb_22" type="box" size="1.250 4.000 0.0400" pos="138.250 0 0.0400" material="stair" contype="1" conaffinity="1"/>
+    <geom name="curb_23" type="box" size="1.250 4.000 0.0500" pos="144.250 0 0.0500" material="stair" contype="1" conaffinity="1"/>
+    <geom name="curb_24" type="box" size="1.250 4.000 0.0600" pos="150.250 0 0.0600" material="stair" contype="1" conaffinity="1"/>
+  </worldbody>
+</mujoco>

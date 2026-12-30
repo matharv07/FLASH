@@ -1,0 +1,16 @@
+<mujoco model="Unitree Go2-W flat ground">
+  <include file="go2w.xml"/>
+  <visual>
+    <headlight diffuse="0.7 0.7 0.7" ambient="0.35 0.35 0.35"/>
+    <global azimuth="135" elevation="-25"/>
+  </visual>
+  <asset>
+    <texture name="checker" type="2d" builtin="checker" rgb1="0.20 0.23 0.27"
+             rgb2="0.32 0.35 0.39" width="128" height="128"/>
+    <material name="ground" texture="checker" texuniform="true" texrepeat="2 2"/>
+  </asset>
+  <worldbody>
+    <light pos="0 0 4" dir="0 0 -1" directional="true"/>
+    <geom name="floor" type="plane" size="0 0 0.1" material="ground" friction="0.8 0.02 0.01"/>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,150 @@
+# Runner configuration as recorded when the final stage launched. The stage overrides some of it at runtime
+# (learning rate, PPO epochs, KL / distillation coefficients, std anneal): see configs/stage_09_final_polish/9c_speed_and_stability/stage.env and
+# the README hyperparameter table.
+seed: 83
+num_steps_per_env: 24
+max_iterations: 2000
+obs_groups:
+  actor: !!python/tuple
+  - actor
+  critic: !!python/tuple
+  - critic
+  - recon
+  - critic_v5
+  - critic_derate
+save_interval: 25
+experiment_name: mjlab/dhav1w/hwchain
+run_name: flash_highspeed
+logger: tensorboard
+wandb_project: mjlab
+wandb_tags: !!python/tuple []
+resume: false
+load_run: .*
+load_checkpoint: model_.*.pt
+clip_actions: 100.0
+upload_model: true
+class_name: OnPolicyRunner
+actor:
+  hidden_dims: !!python/tuple
+  - 256
+  - 128
+  activation: elu
+  obs_normalization: true
+  cnn_cfg: null
+  distribution_cfg:
+    class_name: xterra_loco.mjlab.rl.plan_a_model:ClampedGaussianDistribution
+    init_std:
+    - 0.8
+    - 0.8
+    - 0.8
+    - 0.5
+    - 0.8
+    - 0.8
+    - 0.8
+    - 0.5
+    - 0.8
+    - 0.8
+    - 0.8
+    - 0.5
+    - 0.8
+    - 0.8
+    - 0.8
+    - 0.5
+    std_min: 0.1
+    std_max:
+    - 0.45
+    - 0.45
+    - 0.45
+    - 0.6
+    - 0.45
+    - 0.45
+    - 0.45
+    - 0.6
+    - 0.45
+    - 0.45
+    - 0.45
+    - 0.6
+    - 0.45
+    - 0.45
+    - 0.45
+    - 0.6
+  rnn_type: null
+  rnn_hidden_dim: 256
+  rnn_num_layers: 1
+  class_name: xterra_loco.mjlab.rl.plan_a_model:PlanAActorModel
+  term_dims: !!python/tuple
+  - 3
+  - 3
+  - 3
+  - 16
+  - 16
+  - 16
+  - 3
+  encoder_type: fd_mlp
+  encoder_hidden_dims: !!python/tuple
+  - 512
+  - 256
+  latent_dim: 64
+  gru_hidden_dim: 128
+  num_experts: 3
+  gate_hidden_dims: !!python/tuple
+  - 64
+  - 32
+  recon_group: recon
+  decoder_hidden_dims: !!python/tuple
+  - 128
+  - 128
+  has_estimator: true
+  estimator_hidden_dims: !!python/tuple
+  - 128
+  - 64
+  estimator_dim: 16
+  has_terrain_expert: false
+  terrain_expert_hidden_dims: !!python/tuple
+  - 256
+  - 128
+  has_recovery_expert: false
+  recovery_expert_hidden_dims: !!python/tuple
+  - 256
+  - 128
+  action_filter_hz: 10.0
+  action_filter_dt: 0.02
+  action_soft_clip: 0.05
+  cmd_window: 1.0
+  cmd_window_free: 2.0
+  cmd_window_brake: 0.0
+critic:
+  hidden_dims: !!python/tuple
+  - 512
+  - 256
+  - 128
+  activation: elu
+  obs_normalization: true
+  cnn_cfg: null
+  distribution_cfg: null
+  rnn_type: null
+  rnn_hidden_dim: 256
+  rnn_num_layers: 1
+  class_name: MLPModel
+algorithm:
+  num_learning_epochs: 5
+  num_mini_batches: 4
+  learning_rate: 0.00025
+  schedule: fixed
+  gamma: 0.99
+  lam: 0.95
+  entropy_coef: 0.003
+  desired_kl: 0.005
+  max_grad_norm: 1.0
+  value_loss_coef: 1.0
+  use_clipped_value_loss: true
+  clip_param: 0.1
+  normalize_advantage_per_mini_batch: false
+  optimizer: adam
+  share_cnn_encoders: false
+  class_name: xterra_loco.mjlab.rl.plan_a_ppo:PlanAPPO
+  rec_coef: 1.0
+  balance_coef: 0.01
+  gate_entropy_coef: 0.001
+  recon_group: recon
+  multi_critic: false

@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flash-dhav-hy"
+version = "1.0.0"
+description = "F.L.A.S.H. — Blind 50 Hz high-speed hybrid locomotion controller for DHAV-Hy (IIT Kanpur Team 7882, Inter IIT Tech Meet 15.0 Gold Medalist)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+dependencies = [
+    "torch>=2.5,<2.16",
+    "numpy>=1.24",
+    "scipy>=1.11",
+    "pyyaml>=6.0",
+    "pillow>=10.0",
+    "matplotlib>=3.7",
+    "mujoco>=3.2",
+    "mjlab==1.5.3",
+    "rsl-rl-lib",
+    "tensorboard>=2.18",
+]
+
+[project.optional-dependencies]
+eval = [
+    "pandas>=2.0",
+    "imageio>=2.31",
+    "imageio-ffmpeg>=0.4.9",
+]
+dev = [
+    "pytest>=7.4",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["xterra_loco*"]
